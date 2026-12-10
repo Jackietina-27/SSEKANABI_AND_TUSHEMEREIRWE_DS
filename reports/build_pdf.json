@@ -1,0 +1,33 @@
+{
+  "access": "B40821_B38641",
+  "draft_digest": "f51750bc04a0",
+  "report": "B40821_B38641_report.pdf",
+  "pages": 11,
+  "font": "Trebuchet MS",
+  "size_pt": 12,
+  "leading_pt": 18.0,
+  "alignment": "justified",
+  "figures_placed": 2,
+  "fit_setting": "figures at 72% of column width, references at 1.2 spacing",
+  "fit_attempts": [
+    {
+      "setting": "figures at 80% of column width, references at 1.5 spacing",
+      "pages": 12
+    },
+    {
+      "setting": "figures at 75% of column width, references at 1.2 spacing",
+      "pages": 12
+    },
+    {
+      "setting": "figures at 72% of column width, references at 1.2 spacing",
+      "pages": 11
+    }
+  ],
+  "deck": "B40821_B38641_slides.pptx",
+  "slides": 15,
+  "presenter_split": {
+    "B40821": 8,
+    "B38641": 7
+  },
+  "placeholders": []
+}

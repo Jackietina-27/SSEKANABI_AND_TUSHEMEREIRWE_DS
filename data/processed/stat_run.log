@@ -1,0 +1,182 @@
+==========================================================================
+STATISTICAL MODELLING - Part B questions 1-5 (Milestone 2)
+==========================================================================
+
+[1] Data and the shared hold-out
+  canonical modelling sample : 24,256 rows
+    train :  21,996 rows  2006-03 -> 2025-10
+    test  :   2,260 rows  2025-11 -> 2026-10
+    series in train: 359  test: 305
+    series appearing ONLY in test: 0 (cold-start cases the model must handle)
+    months are disjoint: True (checked in time_split)
+  the SAME hold-out is used by the baselines, the GLM and every ML model
+
+[2] Outcome evidence for the model family (Part B q1a)
+  strictly positive      : min = 100 UGX
+  right-skewed           : skew 4.382 raw -> 0.538 logged
+  zero inflation         : 0 zeros -> NOT APPLICABLE, not merely ignored
+  overdispersion (count) : variance/mean = 4,513.8 but the outcome is not a count,
+                           so Poisson and negative binomial are ruled out
+  class balance          : not applicable, this is regression
+  -> Gamma GLM with a log link; log-OLS is the rival, kept for sensitivity
+
+[3] Baselines
+  persistence_lag1   MAE      633  RMSE    2,043  MAPE  13.81%
+  commodity_mean     MAE      907  RMSE    2,130  MAPE  21.45%
+
+[4] Model A - EXPLANATORY (no lagged prices, total effects)
+  terms: 34  |  test MAE 897  RMSE 1,952
+  season and region effects as percentage price differences:
+    * C(region)[T.Eastern]                         -12.8%  [ -19.1,   -6.1]
+    * C(region)[T.Northern]                         -8.3%  [ -15.8,   -0.2]
+      C(region)[T.Western]                          -3.6%  [ -11.8,   +5.4]
+      C(season)[T.dry_mid]                          +1.3%  [  -4.7,   +7.7]
+      C(season)[T.first_rains]                      +4.5%  [  -0.5,   +9.7]
+      C(season)[T.second_rains]                     +1.5%  [  -0.6,   +3.7]
+      C(region)[T.Eastern]:C(season)[T.dry_mid]     +4.9%  [  -1.9,  +12.3]
+      C(region)[T.Northern]:C(season)[T.dry_mid]    +4.0%  [  -2.5,  +11.0]
+      C(region)[T.Western]:C(season)[T.dry_mid]     +3.3%  [  -3.1,  +10.2]
+      C(region)[T.Eastern]:C(season)[T.first_rains]    +1.3%  [  -4.0,   +6.9]
+  (* = significant at 5% with cluster-robust SEs)
+
+[5] Model B - PREDICTIVE (adds lagged prices; the saved artefact)
+  terms: 36  |  test MAE 587  RMSE 1,770  MAPE 13.30%
+  persistence elasticity on log_lag1: 0.5277 [0.4628, 0.5925]
+    reading: a 10% higher price last month is associated with a 5.2% higher price this month,
+    holding commodity, market type, region, season and trend constant
+  residual time trend: +0.56% per year [+0.45, +0.67] beyond what persistence explains
+
+[6] Interaction: region x season (Part B q1b)
+    interaction terms        : 9
+    LR statistic (df=9) : 100.38  p = 1.32e-17
+    AIC with / without       : 323310.3 / 323392.7  (lower is better)
+    BIC with / without       : 323598.3 / 323608.7
+    cluster-robust Wald p    : 1.19e-13
+    -> interaction improves fit on AIC
+
+[7] Residual and goodness-of-fit diagnostics (Part B q2a)
+    dispersion phi            : 0.0316
+    implied coefficient of variation: 0.178 -> a typical observation sits about 18%
+      away from its fitted mean, which is the scale of noise this
+      model admits. Gamma estimates phi freely, so unlike Poisson
+      there is no expectation that deviance/df should be near 1.
+    deviance / df             : 0.0279 (~= phi, as expected for Gamma)
+    log-likelihood / AIC / BIC: -161619.2 / 323310.3 / 323598.3
+    Anderson-Darling on deviance residuals: 586.416 vs 5% critical 0.752
+      rejects normality - but at n=21,960 this test detects negligible
+      departures, exactly the large-sample point made in Part A. Judge the
+      Q-Q plot and the calibration table instead of this p-value.
+
+[8] Multicollinearity - VIF (Part B q2c)
+    log_roll3                                         48.62
+    log_lag1                                          43.45
+    C(season)[T.second_rains]                         11.65
+    C(season)[T.first_rains]                          11.19
+    C(season)[T.dry_mid]                              10.73
+    C(region)[T.Northern]                             10.29
+    C(region)[T.Western]                               9.82
+    C(region)[T.Northern]:C(season)[T.second_rains]     8.73
+    C(region)[T.Eastern]                               7.87
+    C(region)[T.Northern]:C(season)[T.first_rains]     7.57
+    note: lagged prices are collinear by construction (log_lag1 and
+    log_roll3 overlap). High VIF inflates their individual SEs but does
+    not bias prediction; both are retained and reported honestly.
+
+[9] Dependence structure (Part B q2d)
+    series assessed (>=12 obs)          : 353
+    mean within-series lag-1 residual ACF: 0.0688
+    share of series with ACF(1) > 0.2    : 0.334
+    mean within-series Durbin-Watson     : 1.763  (2.0 = no autocorrelation)
+      [x] mean_acf_above_0.05
+      [x] third_of_series_acf_above_0.2
+      [x] durbin_watson_below_1.9
+    -> observations are NOT independent: a third of series show ACF(1) > 0.2 and mean DW is below 2, so inference must use cluster-robust SEs by series_id (a pooled OLS/GLM standard error would be too small)
+    cost of assuming independence, on the log_lag1 elasticity:
+      naive SE           : 0.0101
+      cluster-robust SE  : 0.0331
+      -> the robust standard error is 3.3x larger, so naive
+         inference would report a confidence interval 3.3x too
+         narrow and overstate the precision of every coefficient
+
+[10] Influential observations (Part B q2a)
+    rows assessed            : 8,000  (subsampled)
+    Cook's D > 4/n           : 307 (3.8%)
+    max Cook's D             : 0.81147  (>1 would indicate a single dominating observation)
+
+[11] Calibration on the hold-out
+          n  mean_predicted  mean_actual  ratio
+decile                                         
+0       226           793.6        798.1    1.0
+1       226          1423.1       1476.9    1.0
+2       226          1793.9       1828.1    1.0
+3       226          1988.0       1997.6    1.0
+4       226          2205.8       2327.4    1.1
+5       226          2716.7       2742.1    1.0
+6       226          3325.4       3319.4    1.0
+7       226          4269.8       4226.6    1.0
+8       226          7161.8       7142.3    1.0
+9       226         19640.5      19444.3    1.0
+
+[12] Sensitivity analysis (Part B q4a)
+    [Host-community markets only] dropped constant term(s): ['settlement']
+                                  variant  n_train  n_test  elasticity_log_lag1  ci_low  ci_high      AIC  test_MAE  test_RMSE  C1_persistence_positive  has_interaction
+Reference: Gamma log-link, cluster-robust    21996    2260               0.5277  0.4628   0.5925 323310.3     587.4     1770.2                     True             True
+         Family: log-OLS instead of Gamma    21996    2260               0.5555  0.4983   0.6127 -16276.6     580.8     1769.3                     True             True
+     Inference: naive (non-clustered) SEs    21996    2260               0.5277  0.5079   0.5474 323310.3     587.4     1770.2                     True             True
+             Drop Tier-2 flagged outliers    21862    2254               0.5337  0.4698   0.5977 320797.3     576.3     1700.8                     True             True
+              Host-community markets only    14327     544               0.7529  0.6885   0.8174 202652.0     201.3      334.2                     True             True
+   Geography: subregion instead of region    21996    2260               0.5218  0.4569   0.5866 323204.4     587.8     1762.1                     True             True
+                      No interaction term    21996    2260               0.5330  0.4670   0.5989 323392.7     584.0     1771.2                     True            False
+            Mature series only (>=24 obs)    21817    2218               0.5293  0.4634   0.5953 320558.6     593.4     1786.6                     True             True
+
+  CAVEAT on the AIC column: AIC is comparable only WITHIN a family.
+  The log-OLS row maximises a different likelihood (normal, on logged
+  price) from the Gamma rows, so its AIC is not on the same scale and
+  must not be read as 'better'. Compare families on test MAE/RMSE,
+  which are computed on the same hold-out prices in UGX.
+
+  conclusion C1 (persistence positive) holds in 8/8 variants
+  conclusion C2 (interaction retained on AIC): True
+
+[13] Uncertainty quantification (Part B q4b)
+    nominal level                  : 90%
+    empirical coverage on hold-out : 88.5%
+    median interval width          : 1,400 UGX (60% of price on average)
+    -> interval is well calibrated (coverage minus nominal = -1.5%)
+  block bootstrap by series (respects dependence):
+    resamples                     : 200 in 94.6s (86 rank-deficient, estimates still usable)
+    elasticity on log_lag1        : 0.5255 (block-bootstrap SE 0.0352)
+    95% percentile CI             : [0.4672, 0.5916]
+
+[14] Metric justification (Part B q5a)
+  MAE              headline. Linear in UGX, so it reads directly as 'typical error in shillings' for the stakeholder, and it is robust to the heavy right tail of prices.
+  RMSE             reported alongside. Penalises large misses, which matter for spike warnings; the MAE/RMSE gap measures how tail-driven the error is.
+  MAPE             reported because prices differ by orders of magnitude across commodities, making a scale-free measure necessary for cross-commodity comparison.
+  AIC_BIC_loglik   in-sample model selection between nested specifications; not comparable to the ML models, which are not likelihood-based.
+  not_applicable   F1, ROC-AUC, precision and recall require a categorical outcome. The outcome here is a continuous positive price, so these are undefined rather than merely unreported.
+
+[15] Figures
+  saved reports/figures/stat_diagnostics.png
+  saved reports/figures/stat_prediction_intervals.png
+
+[16] Save the required artefact
+  A12345_A12346_Stat_model.pkl  (13 KB)
+  contains: formula, coefficients, covariance, column names,
+            dispersion and category levels - all plain arrays, so the
+            artefact does not depend on patsy or statsmodels internals
+  provides: .predict(df) and .predict_interval(df, level=0.90)
+  in-process reload : MAE 587.4 vs 587.4  IDENTICAL
+  separate process  : loads as stat_model.GammaGLMModel, MAE 587.4  PORTABLE
+
+==========================================================================
+SUMMARY - test-set performance on the shared hold-out
+==========================================================================
+  model                                    MAE      RMSE    MAPE %
+  baseline: persistence (lag 1)            633     2,043     13.81
+  baseline: commodity mean                 907     2,130     21.45
+  Gamma GLM A (explanatory)                897     1,952     24.86
+  Gamma GLM B (predictive, saved)          587     1,770     13.30
+
+  Model B vs the persistence baseline: +7.2% MAE
+  results written to stat_results.json
+  Part B questions 6-10 (ML) must reuse this exact hold-out.

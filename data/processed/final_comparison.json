@@ -1,0 +1,51 @@
+{
+  "generated_at_utc": "2026-12-10T20:40:57+00:00",
+  "test_rows": 2260,
+  "test_period": [
+    "2025-11",
+    "2026-10"
+  ],
+  "identical_row_index_verified": true,
+  "results": [
+    {
+      "model": "Baseline: persistence (last month's price)",
+      "MAE": 632.7,
+      "RMSE": 2043.0,
+      "MAPE_pct": 13.81,
+      "median_AE": 162.0,
+      "vs_best_baseline_pct": 0.0
+    },
+    {
+      "model": "Baseline: commodity mean",
+      "MAE": 906.9,
+      "RMSE": 2130.4,
+      "MAPE_pct": 21.45,
+      "median_AE": 393.9,
+      "vs_best_baseline_pct": -43.3
+    },
+    {
+      "model": "Statistical: Gamma GLM (log link)",
+      "MAE": 587.4,
+      "RMSE": 1770.2,
+      "MAPE_pct": 13.3,
+      "median_AE": 177.8,
+      "vs_best_baseline_pct": 7.2
+    },
+    {
+      "model": "Machine learning: best model",
+      "MAE": 586.1,
+      "RMSE": 1695.7,
+      "MAPE_pct": 13.89,
+      "median_AE": 193.9,
+      "vs_best_baseline_pct": 7.4
+    },
+    {
+      "model": "RECOMMENDED model",
+      "MAE": 587.4,
+      "RMSE": 1770.2,
+      "MAPE_pct": 13.3,
+      "median_AE": 177.8,
+      "vs_best_baseline_pct": 7.2
+    }
+  ]
+}

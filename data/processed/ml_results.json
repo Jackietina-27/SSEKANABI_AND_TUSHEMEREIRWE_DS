@@ -1,0 +1,378 @@
+{
+  "generated_at_utc": "2026-12-10T20:25:21+00:00",
+  "random_seed": 42,
+  "data": {
+    "train_rows": 21996,
+    "test_rows": 2260,
+    "n_features": 23
+  },
+  "model_comparison": [
+    {
+      "model": "ridge",
+      "MAE": 586.1,
+      "RMSE": 1695.7,
+      "MAPE_pct": 13.89,
+      "median_AE": 193.9,
+      "fit_seconds": 1.05,
+      "predict_ms_per_1k": 13.84
+    },
+    {
+      "model": "random_forest",
+      "MAE": 607.8,
+      "RMSE": 1765.9,
+      "MAPE_pct": 14.32,
+      "median_AE": 191.9,
+      "fit_seconds": 97.07,
+      "predict_ms_per_1k": 108.55
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "MAE": 616.5,
+      "RMSE": 1857.3,
+      "MAPE_pct": 13.81,
+      "median_AE": 180.3,
+      "fit_seconds": 2.8,
+      "predict_ms_per_1k": 23.32
+    },
+    {
+      "model": "decision_tree",
+      "MAE": 633.1,
+      "RMSE": 1784.5,
+      "MAPE_pct": 14.69,
+      "median_AE": 215.8,
+      "fit_seconds": 1.26,
+      "predict_ms_per_1k": 14.9
+    }
+  ],
+  "model_notes": {
+    "ridge": {
+      "why": "Regularised linear benchmark. With log-lagged prices among the features it is close to the Gamma GLM in spirit, so it isolates how much of any ML gain comes from non-linearity rather than from the feature set.",
+      "strengths": "Fast, stable, coefficients inspectable, no tuning cliff.",
+      "weaknesses": "Cannot represent interactions or thresholds unless they are hand-built; sensitive to the scaling it is given.",
+      "versus": "Chosen over plain OLS because the one-hot design is wide and collinear (VIF above 40 on the lag block); over Lasso because the aim here is a benchmark, not selection."
+    },
+    "decision_tree": {
+      "why": "Single tree, as the interpretable non-linear reference point and the component the forest and boosting ensembles are built from.",
+      "strengths": "Captures thresholds and interactions automatically; a depth-limited tree can be read by a non-technical stakeholder.",
+      "weaknesses": "High variance - small data changes alter the splits; step-function predictions are poor for smooth price levels.",
+      "versus": "Kept deliberately shallow (depth 12) so it stays readable; a deeper tree would merely approximate the forest with worse accuracy."
+    },
+    "random_forest": {
+      "why": "Bagging ensemble. Averages many decorrelated deep trees, which directly addresses the single tree's variance problem.",
+      "strengths": "Strong default accuracy, robust to outliers and monotone transforms, gives impurity and permutation importances.",
+      "weaknesses": "Large memory footprint, slow to predict relative to a GLM, and cannot extrapolate beyond the price range it was trained on - a real limitation during an inflation shock.",
+      "versus": "Chosen over extra-trees because the extra randomisation buys little on a panel this size; over bagged linear models because the non-linearity is the point."
+    },
+    "hist_gradient_boosting": {
+      "why": "Boosting ensemble. Fits residuals sequentially, usually the strongest tabular learner at this sample size, and the histogram implementation handles 20k+ rows quickly.",
+      "strengths": "Best expected accuracy, native missing-value handling, fast fitting.",
+      "weaknesses": "More hyperparameters to get wrong, easier to overfit without proper CV, least interpretable of the four.",
+      "versus": "Chosen over XGBoost/LightGBM because it is already installed and performs comparably at this scale, keeping requirements.txt minimal and the project reproducible."
+    }
+  },
+  "feature_selection": [
+    {
+      "variant": "All features (no selection)",
+      "features_used": null,
+      "MAE": 616.5,
+      "RMSE": 1857.3,
+      "fit_seconds": 1.69
+    },
+    {
+      "variant": "Filter: mutual information, top 20",
+      "features_used": 20.0,
+      "MAE": 616.3,
+      "RMSE": 1836.9,
+      "fit_seconds": 25.47
+    },
+    {
+      "variant": "Filter: mutual information, top 40",
+      "features_used": 40.0,
+      "MAE": 605.3,
+      "RMSE": 1799.7,
+      "fit_seconds": 22.83
+    },
+    {
+      "variant": "Embedded: SelectFromModel(RandomForest)",
+      "features_used": 53.0,
+      "MAE": 608.1,
+      "RMSE": 1823.4,
+      "fit_seconds": 35.52
+    }
+  ],
+  "hyperparameter_search": {
+    "search": "RandomizedSearchCV",
+    "n_candidates": 25,
+    "n_fits": 100,
+    "seconds": 601.2,
+    "search_space": {
+      "model__max_iter": [
+        "200",
+        "300",
+        "500",
+        "800"
+      ],
+      "model__learning_rate": [
+        "0.03",
+        "0.05",
+        "0.08",
+        "0.12",
+        "0.2"
+      ],
+      "model__max_leaf_nodes": [
+        "15",
+        "31",
+        "63",
+        "127"
+      ],
+      "model__min_samples_leaf": [
+        "10",
+        "20",
+        "40",
+        "80"
+      ],
+      "model__l2_regularization": [
+        "0.0",
+        "0.1",
+        "1.0",
+        "5.0"
+      ],
+      "model__max_features": [
+        "0.6",
+        "0.8",
+        "1.0"
+      ]
+    },
+    "best_params": {
+      "model__min_samples_leaf": "80",
+      "model__max_leaf_nodes": "15",
+      "model__max_iter": "500",
+      "model__max_features": "0.8",
+      "model__learning_rate": "0.05",
+      "model__l2_regularization": "5.0"
+    },
+    "best_cv_mae": 393.8,
+    "worst_cv_mae": 626.8,
+    "best_train_mae": 149.3,
+    "cv_gain_vs_worst_candidate": 233.0,
+    "train_validation_gap": 244.5,
+    "groupkfold_cv_mae": 330.6
+  },
+  "tuned_metrics": {
+    "n": 2260,
+    "MAE": 595.1,
+    "RMSE": 1729.4,
+    "MAPE_pct": 14.04,
+    "median_AE": 184.0
+  },
+  "tuned_family": "hist_gradient_boosting",
+  "best_untuned": "ridge",
+  "ablation": [
+    {
+      "removed": "lags",
+      "n_features": 14,
+      "MAE": 914.1,
+      "delta_MAE": 328.0,
+      "pct_worse": 56.0
+    },
+    {
+      "removed": "commodity_identity",
+      "n_features": 21,
+      "MAE": 589.3,
+      "delta_MAE": 3.2,
+      "pct_worse": 0.5
+    },
+    {
+      "removed": "(nothing - full model)",
+      "n_features": 23,
+      "MAE": 586.1,
+      "delta_MAE": 0.0,
+      "pct_worse": 0.0
+    },
+    {
+      "removed": "market_structure",
+      "n_features": 21,
+      "MAE": 585.9,
+      "delta_MAE": -0.2,
+      "pct_worse": 0.0
+    },
+    {
+      "removed": "calendar",
+      "n_features": 19,
+      "MAE": 585.6,
+      "delta_MAE": -0.5,
+      "pct_worse": -0.1
+    },
+    {
+      "removed": "geography",
+      "n_features": 17,
+      "MAE": 579.2,
+      "delta_MAE": -6.9,
+      "pct_worse": -1.2
+    }
+  ],
+  "permutation_importance": [
+    {
+      "feature": "price_roll3",
+      "importance_MAE": 2086.0570581678,
+      "sd": 52.2323521022
+    },
+    {
+      "feature": "price_lag1",
+      "importance_MAE": 533.8879072474,
+      "sd": 17.2935948287
+    },
+    {
+      "feature": "commodity_median_lag1",
+      "importance_MAE": 334.8850919554,
+      "sd": 8.1317648745
+    },
+    {
+      "feature": "category",
+      "importance_MAE": 98.7184327442,
+      "sd": 2.454287287
+    },
+    {
+      "feature": "price_lag2",
+      "importance_MAE": 94.4240427952,
+      "sd": 3.7674208369
+    },
+    {
+      "feature": "commodity",
+      "importance_MAE": 77.2503803014,
+      "sd": 4.5036208159
+    },
+    {
+      "feature": "price_lag12",
+      "importance_MAE": 44.984973699,
+      "sd": 1.8321810473
+    },
+    {
+      "feature": "price_lag3",
+      "importance_MAE": 22.1413126232,
+      "sd": 0.7645080097
+    },
+    {
+      "feature": "latitude",
+      "importance_MAE": 21.1159009986,
+      "sd": 0.9914713986
+    },
+    {
+      "feature": "region",
+      "importance_MAE": 19.2001046317,
+      "sd": 0.8812856654
+    },
+    {
+      "feature": "price_vs_commodity_lag1",
+      "importance_MAE": 8.3886052386,
+      "sd": 0.7039748523
+    },
+    {
+      "feature": "longitude",
+      "importance_MAE": 6.4085127529,
+      "sd": 0.5567982843
+    },
+    {
+      "feature": "subregion",
+      "importance_MAE": 5.6175841086,
+      "sd": 0.4911829629
+    },
+    {
+      "feature": "season",
+      "importance_MAE": 2.589390089,
+      "sd": 0.2395527452
+    },
+    {
+      "feature": "price_mom_lag1",
+      "importance_MAE": 1.1127140542,
+      "sd": 0.1973387657
+    }
+  ],
+  "final_comparison": [
+    {
+      "model": "Baseline: persistence (lag 1)",
+      "MAE": 632.7,
+      "RMSE": 2043.0,
+      "MAPE_pct": 13.81,
+      "median_AE": 162.0
+    },
+    {
+      "model": "Baseline: commodity mean",
+      "MAE": 906.9,
+      "RMSE": 2130.4,
+      "MAPE_pct": 21.45,
+      "median_AE": 393.9
+    },
+    {
+      "model": "Statistical: Gamma GLM (log link)",
+      "MAE": 587.4,
+      "RMSE": 1770.2,
+      "MAPE_pct": 13.3,
+      "median_AE": 177.8
+    },
+    {
+      "model": "ML: ridge (untuned, best of four)",
+      "MAE": 586.1,
+      "RMSE": 1695.7,
+      "MAPE_pct": 13.89,
+      "median_AE": 193.9
+    }
+  ],
+  "gains": {
+    "ml_vs_glm_pct": 0.22,
+    "ml_vs_persistence_pct": 7.37,
+    "absolute_ugx": 1.3,
+    "share_of_median_price_pct": 0.05,
+    "operationally_meaningful": false
+  },
+  "recommendation": {
+    "selected": "Statistical: Gamma GLM (log link)",
+    "criteria": {
+      "predictive_performance": "ML wins: MAE 586 vs 587 UGX (+0.2%).",
+      "interpretability": "GLM wins decisively: every coefficient is a percentage price effect with a confidence interval. The boosting model needs permutation importance and partial dependence to say anything at all.",
+      "uncertainty": "GLM wins: it produces calibrated prediction intervals (88.5% empirical at nominal 90%) directly from the fitted distribution. The ML model would need conformal prediction bolted on.",
+      "operational_suitability": "ML is a larger artefact and cannot extrapolate beyond the trained price range, which is a real risk during inflation. The GLM extrapolates smoothly through its log link.",
+      "maintainability": "GLM is a handful of coefficients and refits in seconds; the ML model carries a hyperparameter search that must be rerun and revalidated.",
+      "stakeholder_needs": "A district agricultural officer must justify advice to farmers. 'Prices in this region are typically X% higher in the lean season' is defensible in a meeting; 'the ensemble says so' is not."
+    },
+    "rationale": "The ML model's accuracy advantage is smaller than the price movements the stakeholder actually acts on, while the GLM supplies interpretable coefficients, calibrated intervals, safe extrapolation and a far cheaper maintenance path. Paying those costs for an improvement the officer cannot act on would be a poor trade."
+  },
+  "reflection": {
+    "new_data_to_collect": [
+      "Rainfall and temperature by market catchment (NASA POWER is open and free) - the seasonal term is currently a crude 4-level proxy for the actual agro-calendar.",
+      "Fuel and transport costs, which move food prices through haulage and are a plausible common driver of the cross-market correlation the model cannot currently see.",
+      "Harvest and planting calendars per commodity and region, replacing the assumed season mapping flagged [VERIFY] in clean.py.",
+      "Market arrivals or traded volumes, so scarcity is observed directly rather than inferred from price alone.",
+      "More host-community markets, to correct the coverage bias towards refugee settlements that dominates the present panel."
+    ],
+    "evidence_model_is_untrustworthy": [
+      "Rolling 3-month MAE rises above the persistence baseline (633 UGX) - at that point the model is worse than quoting last month's price, and should be withdrawn, not patched.",
+      "Prediction-interval coverage drifts away from the nominal 90% (currently 88.5%); under-coverage means the stated uncertainty is a fiction.",
+      "Calibration by decile stops tracking the 45-degree line, especially in the top decile where the expensive commodities sit.",
+      "Residuals develop a trend or a step change, which signals a regime shift such as an inflation shock or a border closure."
+    ],
+    "drift_monitoring": [
+      "Population Stability Index and KS statistics on the top features each month; PSI above 0.2 on any top-5 feature is the alert threshold.",
+      "Rolling MAE and MAPE against both the persistence baseline and the statistical model, tracked per region and per commodity so a localised failure is not hidden by a good national average.",
+      "Share of predictions that fall back to the training mode because of unseen categories - a rising count means the market or commodity mix has changed.",
+      "Data freshness: alert if HDX has not published a new month within 45 days."
+    ],
+    "retraining_triggers": [
+      "Rolling MAE exceeds the persistence baseline for two consecutive months.",
+      "PSI above 0.2 on any top-5 feature.",
+      "A new commodity, market or settlement enters the panel.",
+      "Scheduled quarterly refresh regardless, because the tree ensembles cannot extrapolate beyond the price range they were trained on and nominal prices drift upward.",
+      "Any retrained model is promoted only after beating the incumbent on the same held-out months (champion/challenger)."
+    ],
+    "risks_for_stakeholders": [
+      "Information asymmetry: a forecast released only to traders weakens smallholders' bargaining position. Distribution must reach farmer groups and the district office simultaneously.",
+      "Coverage bias: only 43 markets are monitored and 39% of the modelled panel comes from refugee settlement markets, so the model does not describe remote rural markets and must not be presented as if it did.",
+      "No extrapolation: tree ensembles predict within the observed price range, so during a rapid inflation episode the model will systematically under-predict exactly when accuracy matters most.",
+      "Thin operational margin: the best model improves on 'use last month's price' by a modest amount, so decisions worth less than that margin should not be automated on its output.",
+      "Point forecasts invite false precision. Publish the interval, not just the number."
+    ]
+  },
+  "figures": [
+    "ml_summary.png"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "collected_at_utc": "2026-12-10T08:21:42+00:00",
+  "structured_source": {
+    "publisher": "WFP Vulnerability Analysis and Mapping (VAM)",
+    "dataset": "Uganda - Food Prices",
+    "access_route": "HDX CKAN API -> signed S3 download",
+    "package_api": "https://data.humdata.org/api/3/action/package_show?id=wfp-food-prices-for-uganda",
+    "resource_url": "https://data.humdata.org/dataset/883929b1-521e-4834-97f5-0ccc2df75b89/resource/e082d683-cad5-4dcd-bf54-db76ae254d33/download/wfp_food_prices_uga.csv",
+    "licence": "Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO)",
+    "attribution": "World Food Programme Vulnerability Analysis and Mapping (WFP VAM), 'Uganda - Food Prices', via the Humanitarian Data Exchange (HDX). Licensed CC BY-IGO.",
+    "bytes": 4440382,
+    "sha256": "bc415a3610d3596029732a2517ef84e42efa5373c922cf89300c996a66de89bd",
+    "observations_excluding_hxl_row": 35210,
+    "variables": 16,
+    "date_min": "2006-01-15",
+    "date_max": "2026-10-15",
+    "hxl_tag_row": {
+      "date": "2006-01-15",
+      "admin1": "Busia",
+      "admin2": "Samia-bugwe",
+      "market": "Busia",
+      "market_id": 2665,
+      "latitude": 0.47,
+      "longitude": 34.09,
+      "category": "cereals and tubers",
+      "commodity": "Maize",
+      "commodity_id": 51,
+      "unit": "KG",
+      "priceflag": "actual",
+      "pricetype": "Wholesale",
+      "currency": "UGX",
+      "price": 298.4,
+      "usdprice": 0.17
+    },
+    "notes": [
+      "Row 0 is a HXL tag row, not an observation; drop it in clean.py.",
+      "usdprice is a deterministic transform of price -> target leakage; never use as a feature.",
+      "commodity includes non-food items (e.g. Charcoal).",
+      "Multiple incompatible units (KG, L, Unit, Pair, Packet).",
+      "Prices are nominal UGX across ~20 years; deflate before cross-year comparison."
+    ]
+  },
+  "text_sources": {
+    "collected_at_utc": "2026-12-10T08:22:15+00:00",
+    "documents": 834,
+    "by_source": {
+      "Europe PMC": 587,
+      "World Bank Documents & Reports": 247
+    },
+    "worldbank": {
+      "endpoint": "https://search.worldbank.org/api/v3/wds",
+      "queries": [
+        "Uganda agriculture food prices food security",
+        "Uganda maize market prices smallholder",
+        "Uganda agricultural markets value chain staple crops",
+        "Uganda food security nutrition rural livelihoods"
+      ],
+      "licence_note": "World Bank Documents & Reports abstracts are openly licensed; attribution required."
+    },
+    "europepmc": {
+      "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "query": "(Uganda) AND (\"food security\" OR \"food price\" OR \"food prices\" OR maize OR sorghum OR cassava OR beans OR millet OR agriculture OR \"market price\" OR nutrition OR smallholder)",
+      "licence_note": "Abstracts served by a public API intended for text mining; attribution required."
+    },
+    "not_used": {
+      "reliefweb": "v1 decommissioned (HTTP 410); v2 returns HTTP 403 without a pre-approved appname.",
+      "gdelt": "Works without a key but is rate-limited to 1 request / 5 s and returns headlines only."
+    },
+    "minimisation": [
+      "Retained fields: doc_id, source, date, title, text only.",
+      "Author names and affiliations never requested or stored.",
+      "Emails, phone numbers and URLs stripped from retained text.",
+      "doc_id is a source-prefixed surrogate key.",
+      "User-Agent contains no personal contact details."
+    ]
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "generated_at_utc": "2026-12-10T20:17:59+00:00",
+  "source": "B40821_B38641_raw.csv",
+  "load": {
+    "hxl_tag_row": {
+      "date": "2006-01-15",
+      "admin1": "Busia",
+      "admin2": "Samia-bugwe",
+      "market": "Busia",
+      "market_id": 2665,
+      "latitude": 0.47,
+      "longitude": 34.09,
+      "category": "cereals and tubers",
+      "commodity": "Maize",
+      "commodity_id": 51,
+      "unit": "KG",
+      "priceflag": "actual",
+      "pricetype": "Wholesale",
+      "currency": "UGX",
+      "price": 298.4,
+      "usdprice": 0.17
+    },
+    "rows_loaded": 35210
+  },
+  "structure": {
+    "day_of_month_values": [
+      15
+    ],
+    "strictly_monthly": true,
+    "currencies": [
+      "UGX"
+    ],
+    "priceflags": [
+      "actual"
+    ],
+    "units": [
+      "KG",
+      "L",
+      "Packet",
+      "Pair",
+      "Unit"
+    ],
+    "unexpected_units": [],
+    "commodities_with_multiple_units": {},
+    "missing_values_total": 0
+  },
+  "duplicates": {
+    "exact_duplicates": 0,
+    "duplicate_series_keys": 0,
+    "key": [
+      "date",
+      "market_id",
+      "commodity",
+      "pricetype"
+    ]
+  },
+  "merge": {
+    "reference_rows": 106,
+    "unmatched_market_ids": 0,
+    "admin1_conflicts": 0,
+    "admin2_conflicts": 0
+  },
+  "scope": {
+    "non_food_rows": 8671,
+    "non_food_commodities": [
+      "Basin",
+      "Batteries",
+      "Charcoal",
+      "Exercise Book (48 pages)",
+      "Firewood",
+      "Hoe",
+      "Jerrycan (20L)",
+      "Jerrycan (5L)",
+      "Laundry soap",
+      "Mug (plastic)",
+      "Nails",
+      "Panga",
+      "Pen",
+      "Pencil",
+      "Plate (plastic)",
+      "Pole",
+      "Rope",
+      "Sanitary pads",
+      "Serving spoon",
+      "Torch",
+      "Underwear",
+      "Wooden mingle"
+    ],
+    "dropped": true,
+    "rows_after_scope": 26539
+  },
+  "validity": {
+    "non_positive_prices": 0,
+    "missing_prices": 0,
+    "coordinates_outside_bbox": 0,
+    "tier1_rule": "price/commodity_median outside 1/20..20",
+    "tier1_dropped": 2,
+    "tier1_rows": [
+      {
+        "date": "2021-06-15",
+        "market": "Gulu",
+        "commodity": "Maize (white)",
+        "unit": "KG",
+        "price": 2.0,
+        "commodity_median": 1250.0,
+        "ratio_to_median": 0.0016
+      },
+      {
+        "date": "2022-02-15",
+        "market": "Lira",
+        "commodity": "Beans",
+        "unit": "KG",
+        "price": 143.82,
+        "commodity_median": 3200.0,
+        "ratio_to_median": 0.0449
+      }
+    ],
+    "tier2_rule": "robust |z| > 5.0 on log price within commodity",
+    "tier2_flagged": 156,
+    "tier2_by_commodity": {
+      "Milk (fresh)": 121,
+      "Salt": 28,
+      "Oil (vegetable)": 3,
+      "Cassava (fresh)": 2,
+      "Plantains": 1,
+      "Leafy vegetables": 1
+    }
+  },
+  "geography": {
+    "unmapped_districts": [],
+    "region_counts": {
+      "Northern": 12010,
+      "Western": 7131,
+      "Eastern": 4203,
+      "Central": 3193
+    },
+    "subregions": 15,
+    "settlement_rows": 9855,
+    "settlement_share": 0.3714
+  },
+  "leakage_columns_dropped": [
+    "usdprice"
+  ],
+  "output": {
+    "rows": 26537,
+    "columns": [
+      "date",
+      "admin1",
+      "admin2",
+      "market",
+      "market_id",
+      "latitude",
+      "longitude",
+      "category",
+      "commodity",
+      "commodity_id",
+      "unit",
+      "priceflag",
+      "pricetype",
+      "currency",
+      "price",
+      "price_outlier_flag",
+      "price_robust_z",
+      "region",
+      "subregion",
+      "is_settlement",
+      "year",
+      "month",
+      "season",
+      "t"
+    ],
+    "date_min": "2006-01-15",
+    "date_max": "2026-10-15",
+    "commodities": 16,
+    "markets": 43,
+    "series": 360
+  }
+}

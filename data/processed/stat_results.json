@@ -1,0 +1,1222 @@
+{
+  "generated_at_utc": "2026-12-10T20:18:41+00:00",
+  "random_seed": 42,
+  "data": {
+    "rows": 24256,
+    "train_rows": 21996,
+    "test_rows": 2260,
+    "train_period": [
+      "2006-03",
+      "2025-10"
+    ],
+    "test_period": [
+      "2025-11",
+      "2026-10"
+    ],
+    "series": 359
+  },
+  "family_evidence": {
+    "n": 21996,
+    "min": 100.0,
+    "median": 2000.0,
+    "max": 66608.0,
+    "skew_raw": 4.382,
+    "skew_log": 0.538,
+    "zeros": 0,
+    "variance_over_mean": 4513.8,
+    "is_count": false
+  },
+  "baselines": {
+    "persistence_lag1": {
+      "n": 2260,
+      "MAE": 632.7,
+      "RMSE": 2043.0,
+      "MAPE_pct": 13.81,
+      "median_AE": 162.0
+    },
+    "commodity_mean": {
+      "n": 2260,
+      "MAE": 906.9,
+      "RMSE": 2130.4,
+      "MAPE_pct": 21.45,
+      "median_AE": 393.9
+    }
+  },
+  "model_a": {
+    "formula": "price ~ C(commodity) + C(region) * C(season) + C(pricetype) + settlement + t_years",
+    "test_metrics": {
+      "n": 2260,
+      "MAE": 897.4,
+      "RMSE": 1952.1,
+      "MAPE_pct": 24.86,
+      "median_AE": 449.6
+    },
+    "aic": 349637.1,
+    "coefficients": [
+      {
+        "term": "Intercept",
+        "coef": 7.38643,
+        "se": 0.05018,
+        "p": 0.0,
+        "ci_low": 7.28807,
+        "ci_high": 7.48478,
+        "pct": 161292.67553,
+        "pct_low": 146174.68956,
+        "pct_high": 177973.15671,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Cassava (fresh)]",
+        "coef": -1.64959,
+        "se": 0.04934,
+        "p": 0.0,
+        "ci_low": -1.7463,
+        "ci_high": -1.55288,
+        "pct": -80.78717,
+        "pct_low": -82.55826,
+        "pct_high": -78.83624,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Cassava flour]",
+        "coef": -0.54668,
+        "se": 0.07242,
+        "p": 0.0,
+        "ci_low": -0.68862,
+        "ci_high": -0.40475,
+        "pct": -42.11334,
+        "pct_low": -49.77295,
+        "pct_high": -33.28564,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Fish (dry)]",
+        "coef": 1.74429,
+        "se": 0.06005,
+        "p": 0.0,
+        "ci_low": 1.62658,
+        "ci_high": 1.86199,
+        "pct": 472.18174,
+        "pct_low": 408.64633,
+        "pct_high": 543.6534,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Leafy vegetables]",
+        "coef": -0.60807,
+        "se": 0.06651,
+        "p": 0.0,
+        "ci_low": -0.73843,
+        "ci_high": -0.47772,
+        "pct": -45.5601,
+        "pct_low": -52.2135,
+        "pct_high": -37.98034,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Maize]",
+        "coef": -0.96832,
+        "se": 0.05416,
+        "p": 0.0,
+        "ci_low": -1.07448,
+        "ci_high": -0.86216,
+        "pct": -62.02786,
+        "pct_low": -65.85239,
+        "pct_high": -57.77499,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Maize (white)]",
+        "coef": -0.88664,
+        "se": 0.03459,
+        "p": 0.0,
+        "ci_low": -0.95443,
+        "ci_high": -0.81885,
+        "pct": -58.79613,
+        "pct_low": -61.49667,
+        "pct_high": -55.90618,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Maize flour]",
+        "coef": -0.29328,
+        "se": 0.02727,
+        "p": 0.0,
+        "ci_low": -0.34673,
+        "ci_high": -0.23983,
+        "pct": -25.4189,
+        "pct_low": -29.30071,
+        "pct_high": -21.32396,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Milk (fresh)]",
+        "coef": -0.72226,
+        "se": 0.05295,
+        "p": 0.0,
+        "ci_low": -0.82604,
+        "ci_high": -0.61848,
+        "pct": -51.43463,
+        "pct_low": -56.2222,
+        "pct_high": -46.12348,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Millet]",
+        "coef": -0.20734,
+        "se": 0.03631,
+        "p": 0.0,
+        "ci_low": -0.2785,
+        "ci_high": -0.13618,
+        "pct": -18.7255,
+        "pct_low": -24.30805,
+        "pct_high": -12.73123,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Millet flour]",
+        "coef": 0.15749,
+        "se": 0.04656,
+        "p": 0.00072,
+        "ci_low": 0.06623,
+        "ci_high": 0.24874,
+        "pct": 17.05663,
+        "pct_low": 6.84773,
+        "pct_high": 28.24094,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Oil (vegetable)]",
+        "coef": 0.79924,
+        "se": 0.02638,
+        "p": 0.0,
+        "ci_low": 0.74753,
+        "ci_high": 0.85095,
+        "pct": 122.38502,
+        "pct_low": 111.17879,
+        "pct_high": 134.18592,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Plantains]",
+        "coef": -0.62695,
+        "se": 0.04427,
+        "p": 0.0,
+        "ci_low": -0.71373,
+        "ci_high": -0.54017,
+        "pct": -46.57808,
+        "pct_low": -51.01839,
+        "pct_high": -41.73524,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Rice]",
+        "coef": 0.21738,
+        "se": 0.05583,
+        "p": 0.0001,
+        "ci_low": 0.10796,
+        "ci_high": 0.3268,
+        "pct": 24.28171,
+        "pct_low": 11.40048,
+        "pct_high": 38.65239,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Salt]",
+        "coef": -0.69005,
+        "se": 0.05004,
+        "p": 0.0,
+        "ci_low": -0.78812,
+        "ci_high": -0.59198,
+        "pct": -49.84486,
+        "pct_low": -54.52994,
+        "pct_high": -44.67703,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Sorghum]",
+        "coef": -0.67421,
+        "se": 0.05903,
+        "p": 0.0,
+        "ci_low": -0.78991,
+        "ci_high": -0.55851,
+        "pct": -49.0443,
+        "pct_low": -54.61156,
+        "pct_high": -42.79416,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(region)[T.Eastern]",
+        "coef": -0.13725,
+        "se": 0.03795,
+        "p": 0.0003,
+        "ci_low": -0.21164,
+        "ci_high": -0.06287,
+        "pct": -12.82497,
+        "pct_low": -19.07413,
+        "pct_high": -6.09324,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(region)[T.Northern]",
+        "coef": -0.08685,
+        "se": 0.0433,
+        "p": 0.04485,
+        "ci_low": -0.17171,
+        "ci_high": -0.00199,
+        "pct": -8.31894,
+        "pct_low": -15.77803,
+        "pct_high": -0.19923,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(region)[T.Western]",
+        "coef": -0.03657,
+        "se": 0.04546,
+        "p": 0.42116,
+        "ci_low": -0.12567,
+        "ci_high": 0.05253,
+        "pct": -3.59082,
+        "pct_low": -11.80943,
+        "pct_high": 5.39369,
+        "significant_5pct": false
+      },
+      {
+        "term": "C(season)[T.dry_mid]",
+        "coef": 0.01313,
+        "se": 0.03136,
+        "p": 0.67548,
+        "ci_low": -0.04834,
+        "ci_high": 0.07459,
+        "pct": 1.3215,
+        "pct_low": -4.71855,
+        "pct_high": 7.74444,
+        "significant_5pct": false
+      },
+      {
+        "term": "C(season)[T.first_rains]",
+        "coef": 0.04383,
+        "se": 0.02503,
+        "p": 0.07997,
+        "ci_low": -0.00523,
+        "ci_high": 0.0929,
+        "pct": 4.48059,
+        "pct_low": -0.52213,
+        "pct_high": 9.73489,
+        "significant_5pct": false
+      },
+      {
+        "term": "C(season)[T.second_rains]",
+        "coef": 0.01522,
+        "se": 0.01083,
+        "p": 0.15989,
+        "ci_low": -0.006,
+        "ci_high": 0.03644,
+        "pct": 1.53324,
+        "pct_low": -0.59857,
+        "pct_high": 3.71077,
+        "significant_5pct": false
+      },
+      {
+        "term": "C(pricetype)[T.Wholesale]",
+        "coef": -0.25229,
+        "se": 0.05169,
+        "p": 0.0,
+        "ci_low": -0.35359,
+        "ci_high": -0.15099,
+        "pct": -22.29803,
+        "pct_low": -29.78377,
+        "pct_high": -14.01424,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(region)[T.Eastern]:C(season)[T.dry_mid]",
+        "coef": 0.04817,
+        "se": 0.0345,
+        "p": 0.1627,
+        "ci_low": -0.01946,
+        "ci_high": 0.11579,
+        "pct": 4.93446,
+        "pct_low": -1.92679,
+        "pct_high": 12.27573,
+        "significant_5pct": false
+      },
+      {
+        "term": "C(region)[T.Northern]:C(season)[T.dry_mid]",
+        "coef": 0.03944,
+        "se": 0.03308,
+        "p": 0.23325,
+        "ci_low": -0.02541,
+        "ci_high": 0.10428,
+        "pct": 4.02245,
+        "pct_low": -2.50855,
+        "pct_high": 10.99096,
+        "significant_5pct": false
+      },
+      {
+        "term": "C(region)[T.Western]:C(season)[T.dry_mid]",
+        "coef": 0.03284,
+        "se": 0.03299,
+        "p": 0.31962,
+        "ci_low": -0.03183,
+        "ci_high": 0.0975,
+        "pct": 3.338,
+        "pct_low": -3.13267,
+        "pct_high": 10.24092,
+        "significant_5pct": false
+      },
+      {
+        "term": "C(region)[T.Eastern]:C(season)[T.first_rains]",
+        "coef": 0.0131,
+        "se": 0.02741,
+        "p": 0.63267,
+        "ci_low": -0.04063,
+        "ci_high": 0.06683,
+        "pct": 1.31897,
+        "pct_low": -3.98136,
+        "pct_high": 6.91188,
+        "significant_5pct": false
+      },
+      {
+        "term": "C(region)[T.Northern]:C(season)[T.first_rains]",
+        "coef": -0.00941,
+        "se": 0.02618,
+        "p": 0.71916,
+        "ci_low": -0.06072,
+        "ci_high": 0.04189,
+        "pct": -0.93685,
+        "pct_low": -5.8911,
+        "pct_high": 4.27821,
+        "significant_5pct": false
+      },
+      {
+        "term": "C(region)[T.Western]:C(season)[T.first_rains]",
+        "coef": -0.03263,
+        "se": 0.02663,
+        "p": 0.22048,
+        "ci_low": -0.08482,
+        "ci_high": 0.01956,
+        "pct": -3.21007,
+        "pct_low": -8.13216,
+        "pct_high": 1.97573,
+        "significant_5pct": false
+      },
+      {
+        "term": "C(region)[T.Eastern]:C(season)[T.second_rains]",
+        "coef": -0.01399,
+        "se": 0.01352,
+        "p": 0.30073,
+        "ci_low": -0.04049,
+        "ci_high": 0.01251,
+        "pct": -1.38955,
+        "pct_low": -3.96853,
+        "pct_high": 1.25869,
+        "significant_5pct": false
+      },
+      {
+        "term": "C(region)[T.Northern]:C(season)[T.second_rains]",
+        "coef": -0.02707,
+        "se": 0.01291,
+        "p": 0.0361,
+        "ci_low": -0.05238,
+        "ci_high": -0.00175,
+        "pct": -2.67031,
+        "pct_low": -5.10296,
+        "pct_high": -0.1753,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(region)[T.Western]:C(season)[T.second_rains]",
+        "coef": 0.0214,
+        "se": 0.01372,
+        "p": 0.11871,
+        "ci_low": -0.00548,
+        "ci_high": 0.04829,
+        "pct": 2.16351,
+        "pct_low": -0.54693,
+        "pct_high": 4.94781,
+        "significant_5pct": false
+      },
+      {
+        "term": "settlement",
+        "coef": -0.02816,
+        "se": 0.02873,
+        "p": 0.32696,
+        "ci_low": -0.08447,
+        "ci_high": 0.02815,
+        "pct": -2.77692,
+        "pct_low": -8.10018,
+        "pct_high": 2.85468,
+        "significant_5pct": false
+      },
+      {
+        "term": "t_years",
+        "coef": 0.04844,
+        "se": 0.00254,
+        "p": 0.0,
+        "ci_low": 0.04347,
+        "ci_high": 0.05342,
+        "pct": 4.96349,
+        "pct_low": 4.44272,
+        "pct_high": 5.48686,
+        "significant_5pct": true
+      }
+    ]
+  },
+  "model_b": {
+    "formula": "price ~ log_lag1 + log_roll3 + C(commodity) + C(region) * C(season) + C(pricetype) + settlement + t_years",
+    "test_metrics": {
+      "n": 2260,
+      "MAE": 587.4,
+      "RMSE": 1770.2,
+      "MAPE_pct": 13.3,
+      "median_AE": 177.8
+    },
+    "coefficients": [
+      {
+        "term": "Intercept",
+        "coef": 0.96299,
+        "se": 0.0608,
+        "p": 0.0,
+        "ci_low": 0.84383,
+        "ci_high": 1.08214,
+        "pct": 161.95043,
+        "pct_low": 132.52512,
+        "pct_high": 195.09942,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Cassava (fresh)]",
+        "coef": -0.19259,
+        "se": 0.01709,
+        "p": 0.0,
+        "ci_low": -0.22609,
+        "ci_high": -0.15908,
+        "pct": -17.51763,
+        "pct_low": -20.23526,
+        "pct_high": -14.70741,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Cassava flour]",
+        "coef": -0.07129,
+        "se": 0.012,
+        "p": 0.0,
+        "ci_low": -0.09481,
+        "ci_high": -0.04776,
+        "pct": -6.8804,
+        "pct_low": -9.04534,
+        "pct_high": -4.66394,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Fish (dry)]",
+        "coef": 0.24968,
+        "se": 0.01566,
+        "p": 0.0,
+        "ci_low": 0.21899,
+        "ci_high": 0.28036,
+        "pct": 28.361,
+        "pct_low": 24.48227,
+        "pct_high": 32.36058,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Leafy vegetables]",
+        "coef": -0.0337,
+        "se": 0.01245,
+        "p": 0.00682,
+        "ci_low": -0.05811,
+        "ci_high": -0.00929,
+        "pct": -3.3135,
+        "pct_low": -5.64503,
+        "pct_high": -0.92436,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Maize]",
+        "coef": -0.1236,
+        "se": 0.01209,
+        "p": 0.0,
+        "ci_low": -0.1473,
+        "ci_high": -0.0999,
+        "pct": -11.62697,
+        "pct_low": -13.69671,
+        "pct_high": -9.50759,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Maize (white)]",
+        "coef": -0.11266,
+        "se": 0.009,
+        "p": 0.0,
+        "ci_low": -0.13031,
+        "ci_high": -0.09501,
+        "pct": -10.6545,
+        "pct_low": -12.21747,
+        "pct_high": -9.0637,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Maize flour]",
+        "coef": -0.03962,
+        "se": 0.00451,
+        "p": 0.0,
+        "ci_low": -0.04845,
+        "ci_high": -0.03078,
+        "pct": -3.88434,
+        "pct_low": -4.7296,
+        "pct_high": -3.03157,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Milk (fresh)]",
+        "coef": -0.08637,
+        "se": 0.01083,
+        "p": 0.0,
+        "ci_low": -0.1076,
+        "ci_high": -0.06514,
+        "pct": -8.27483,
+        "pct_low": -10.20173,
+        "pct_high": -6.30659,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Millet]",
+        "coef": -0.02081,
+        "se": 0.00515,
+        "p": 5e-05,
+        "ci_low": -0.03089,
+        "ci_high": -0.01072,
+        "pct": -2.05904,
+        "pct_low": -3.04175,
+        "pct_high": -1.06636,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Millet flour]",
+        "coef": 0.02083,
+        "se": 0.00646,
+        "p": 0.00126,
+        "ci_low": 0.00817,
+        "ci_high": 0.03348,
+        "pct": 2.10439,
+        "pct_low": 0.82034,
+        "pct_high": 3.40481,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Oil (vegetable)]",
+        "coef": 0.09986,
+        "se": 0.00738,
+        "p": 0.0,
+        "ci_low": 0.08539,
+        "ci_high": 0.11433,
+        "pct": 10.50161,
+        "pct_low": 8.91458,
+        "pct_high": 12.11176,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Plantains]",
+        "coef": -0.07064,
+        "se": 0.01026,
+        "p": 0.0,
+        "ci_low": -0.09076,
+        "ci_high": -0.05053,
+        "pct": -6.82035,
+        "pct_low": -8.67596,
+        "pct_high": -4.92705,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Rice]",
+        "coef": 0.02249,
+        "se": 0.00814,
+        "p": 0.00571,
+        "ci_low": 0.00654,
+        "ci_high": 0.03844,
+        "pct": 2.27438,
+        "pct_low": 0.65639,
+        "pct_high": 3.91837,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Salt]",
+        "coef": -0.1013,
+        "se": 0.00896,
+        "p": 0.0,
+        "ci_low": -0.11886,
+        "ci_high": -0.08374,
+        "pct": -9.63392,
+        "pct_low": -11.20688,
+        "pct_high": -8.03311,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(commodity)[T.Sorghum]",
+        "coef": -0.08399,
+        "se": 0.00979,
+        "p": 0.0,
+        "ci_low": -0.10317,
+        "ci_high": -0.0648,
+        "pct": -8.05551,
+        "pct_low": -9.80294,
+        "pct_high": -6.27422,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(region)[T.Eastern]",
+        "coef": -0.00458,
+        "se": 0.00781,
+        "p": 0.55787,
+        "ci_low": -0.01989,
+        "ci_high": 0.01073,
+        "pct": -0.45675,
+        "pct_low": -1.96928,
+        "pct_high": 1.07912,
+        "significant_5pct": false
+      },
+      {
+        "term": "C(region)[T.Northern]",
+        "coef": 0.0103,
+        "se": 0.00797,
+        "p": 0.1961,
+        "ci_low": -0.00532,
+        "ci_high": 0.02592,
+        "pct": 1.03544,
+        "pct_low": -0.53027,
+        "pct_high": 2.62579,
+        "significant_5pct": false
+      },
+      {
+        "term": "C(region)[T.Western]",
+        "coef": -0.00882,
+        "se": 0.00877,
+        "p": 0.31409,
+        "ci_low": -0.02601,
+        "ci_high": 0.00836,
+        "pct": -0.87857,
+        "pct_low": -2.56703,
+        "pct_high": 0.83916,
+        "significant_5pct": false
+      },
+      {
+        "term": "C(season)[T.dry_mid]",
+        "coef": -0.0027,
+        "se": 0.01381,
+        "p": 0.84492,
+        "ci_low": -0.02977,
+        "ci_high": 0.02437,
+        "pct": -0.26981,
+        "pct_low": -2.93342,
+        "pct_high": 2.46689,
+        "significant_5pct": false
+      },
+      {
+        "term": "C(season)[T.first_rains]",
+        "coef": 0.06683,
+        "se": 0.00805,
+        "p": 0.0,
+        "ci_low": 0.05105,
+        "ci_high": 0.08262,
+        "pct": 6.91186,
+        "pct_low": 5.23726,
+        "pct_high": 8.61311,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(season)[T.second_rains]",
+        "coef": 0.02476,
+        "se": 0.01487,
+        "p": 0.096,
+        "ci_low": -0.00439,
+        "ci_high": 0.05391,
+        "pct": 2.50651,
+        "pct_low": -0.43839,
+        "pct_high": 5.53852,
+        "significant_5pct": false
+      },
+      {
+        "term": "C(pricetype)[T.Wholesale]",
+        "coef": -0.03237,
+        "se": 0.00765,
+        "p": 2e-05,
+        "ci_low": -0.04737,
+        "ci_high": -0.01737,
+        "pct": -3.18524,
+        "pct_low": -4.62686,
+        "pct_high": -1.72182,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(region)[T.Eastern]:C(season)[T.dry_mid]",
+        "coef": 0.00776,
+        "se": 0.01581,
+        "p": 0.62377,
+        "ci_low": -0.02323,
+        "ci_high": 0.03875,
+        "pct": 0.77857,
+        "pct_low": -2.2966,
+        "pct_high": 3.95054,
+        "significant_5pct": false
+      },
+      {
+        "term": "C(region)[T.Northern]:C(season)[T.dry_mid]",
+        "coef": 0.01152,
+        "se": 0.0153,
+        "p": 0.45142,
+        "ci_low": -0.01847,
+        "ci_high": 0.04152,
+        "pct": 1.15905,
+        "pct_low": -1.82999,
+        "pct_high": 4.2391,
+        "significant_5pct": false
+      },
+      {
+        "term": "C(region)[T.Western]:C(season)[T.dry_mid]",
+        "coef": 0.03931,
+        "se": 0.01567,
+        "p": 0.01213,
+        "ci_low": 0.00859,
+        "ci_high": 0.07002,
+        "pct": 4.00925,
+        "pct_low": 0.8632,
+        "pct_high": 7.25343,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(region)[T.Eastern]:C(season)[T.first_rains]",
+        "coef": -0.01405,
+        "se": 0.01174,
+        "p": 0.23149,
+        "ci_low": -0.03707,
+        "ci_high": 0.00896,
+        "pct": -1.39523,
+        "pct_low": -3.63874,
+        "pct_high": 0.90051,
+        "significant_5pct": false
+      },
+      {
+        "term": "C(region)[T.Northern]:C(season)[T.first_rains]",
+        "coef": -0.03461,
+        "se": 0.0104,
+        "p": 0.00087,
+        "ci_low": -0.05498,
+        "ci_high": -0.01423,
+        "pct": -3.40133,
+        "pct_low": -5.34976,
+        "pct_high": -1.4128,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(region)[T.Western]:C(season)[T.first_rains]",
+        "coef": -0.02069,
+        "se": 0.01131,
+        "p": 0.06736,
+        "ci_low": -0.04286,
+        "ci_high": 0.00148,
+        "pct": -2.04764,
+        "pct_low": -4.19504,
+        "pct_high": 0.14789,
+        "significant_5pct": false
+      },
+      {
+        "term": "C(region)[T.Eastern]:C(season)[T.second_rains]",
+        "coef": -0.03722,
+        "se": 0.01574,
+        "p": 0.01804,
+        "ci_low": -0.06807,
+        "ci_high": -0.00637,
+        "pct": -3.65382,
+        "pct_low": -6.58071,
+        "pct_high": -0.63524,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(region)[T.Northern]:C(season)[T.second_rains]",
+        "coef": -0.04737,
+        "se": 0.01561,
+        "p": 0.00241,
+        "ci_low": -0.07796,
+        "ci_high": -0.01678,
+        "pct": -4.62668,
+        "pct_low": -7.50028,
+        "pct_high": -1.6638,
+        "significant_5pct": true
+      },
+      {
+        "term": "C(region)[T.Western]:C(season)[T.second_rains]",
+        "coef": 0.00393,
+        "se": 0.01612,
+        "p": 0.8074,
+        "ci_low": -0.02766,
+        "ci_high": 0.03552,
+        "pct": 0.39371,
+        "pct_low": -2.72823,
+        "pct_high": 3.61585,
+        "significant_5pct": false
+      },
+      {
+        "term": "log_lag1",
+        "coef": 0.52766,
+        "se": 0.03308,
+        "p": 0.0,
+        "ci_low": 0.46283,
+        "ci_high": 0.59249,
+        "pct": 69.49594,
+        "pct_low": 58.85574,
+        "pct_high": 80.84883,
+        "significant_5pct": true
+      },
+      {
+        "term": "log_roll3",
+        "coef": 0.34123,
+        "se": 0.03095,
+        "p": 0.0,
+        "ci_low": 0.28057,
+        "ci_high": 0.40188,
+        "pct": 40.6672,
+        "pct_low": 32.38882,
+        "pct_high": 49.46323,
+        "significant_5pct": true
+      },
+      {
+        "term": "settlement",
+        "coef": 0.004,
+        "se": 0.00383,
+        "p": 0.29542,
+        "ci_low": -0.00349,
+        "ci_high": 0.0115,
+        "pct": 0.40104,
+        "pct_low": -0.34888,
+        "pct_high": 1.1566,
+        "significant_5pct": false
+      },
+      {
+        "term": "t_years",
+        "coef": 0.00556,
+        "se": 0.00057,
+        "p": 0.0,
+        "ci_low": 0.00445,
+        "ci_high": 0.00668,
+        "pct": 0.55776,
+        "pct_low": 0.44561,
+        "pct_high": 0.67003,
+        "significant_5pct": true
+      }
+    ]
+  },
+  "interaction": {
+    "interaction_terms": 9,
+    "lr_statistic": 100.38,
+    "lr_df": 9,
+    "lr_p_value": 1.3186958435455296e-17,
+    "aic_with": 323310.3,
+    "aic_without": 323392.7,
+    "bic_with": 323598.3,
+    "bic_without": 323608.7,
+    "cluster_robust_wald_p": 1.1883733652937093e-13,
+    "improves_fit_aic": true
+  },
+  "diagnostics": {
+    "dispersion_phi": 0.0316,
+    "deviance": 613.4,
+    "pearson_chi2": 693.0,
+    "df_resid": 21960,
+    "deviance_over_df": 0.0279,
+    "log_likelihood": -161619.2,
+    "aic": 323310.3,
+    "bic": 323598.3,
+    "anderson_darling_stat": 586.416,
+    "anderson_darling_critical": {
+      "15.0%": 0.561,
+      "10.0%": 0.631,
+      "5.0%": 0.752,
+      "2.5%": 0.873,
+      "1.0%": 1.035
+    },
+    "pearson_resid_mean": 0.0,
+    "pearson_resid_sd": 0.1775,
+    "implied_cv": 0.1776
+  },
+  "vif_top": [
+    {
+      "term": "log_roll3",
+      "VIF": 48.62
+    },
+    {
+      "term": "log_lag1",
+      "VIF": 43.45
+    },
+    {
+      "term": "C(season)[T.second_rains]",
+      "VIF": 11.65
+    },
+    {
+      "term": "C(season)[T.first_rains]",
+      "VIF": 11.19
+    },
+    {
+      "term": "C(season)[T.dry_mid]",
+      "VIF": 10.73
+    },
+    {
+      "term": "C(region)[T.Northern]",
+      "VIF": 10.29
+    },
+    {
+      "term": "C(region)[T.Western]",
+      "VIF": 9.82
+    },
+    {
+      "term": "C(region)[T.Northern]:C(season)[T.second_rains]",
+      "VIF": 8.73
+    },
+    {
+      "term": "C(region)[T.Eastern]",
+      "VIF": 7.87
+    },
+    {
+      "term": "C(region)[T.Northern]:C(season)[T.first_rains]",
+      "VIF": 7.57
+    }
+  ],
+  "dependence": {
+    "series_assessed": 353,
+    "mean_within_series_lag1_acf": 0.0688,
+    "median_within_series_lag1_acf": 0.0944,
+    "share_series_acf1_above_0.2": 0.334,
+    "mean_within_series_durbin_watson": 1.763,
+    "dependence_signals": {
+      "mean_acf_above_0.05": true,
+      "third_of_series_acf_above_0.2": true,
+      "durbin_watson_below_1.9": true
+    },
+    "independent": false,
+    "verdict": "observations are NOT independent: a third of series show ACF(1) > 0.2 and mean DW is below 2, so inference must use cluster-robust SEs by series_id (a pooled OLS/GLM standard error would be too small)",
+    "naive_se_log_lag1": 0.01007,
+    "robust_se_log_lag1": 0.03308,
+    "se_inflation_ratio": 3.283
+  },
+  "influence": {
+    "rows_assessed": 8000,
+    "subsampled": true,
+    "cooks_threshold_4_over_n": 0.0005,
+    "n_above_threshold": 307,
+    "share_above_threshold": 0.0384,
+    "max_cooks_distance": 0.81147,
+    "seconds": 0.8
+  },
+  "calibration": [
+    {
+      "decile": 0,
+      "n": 226,
+      "mean_predicted": 793.6,
+      "mean_actual": 798.1,
+      "ratio": 1.0
+    },
+    {
+      "decile": 1,
+      "n": 226,
+      "mean_predicted": 1423.1,
+      "mean_actual": 1476.9,
+      "ratio": 1.0
+    },
+    {
+      "decile": 2,
+      "n": 226,
+      "mean_predicted": 1793.9,
+      "mean_actual": 1828.1,
+      "ratio": 1.0
+    },
+    {
+      "decile": 3,
+      "n": 226,
+      "mean_predicted": 1988.0,
+      "mean_actual": 1997.6,
+      "ratio": 1.0
+    },
+    {
+      "decile": 4,
+      "n": 226,
+      "mean_predicted": 2205.8,
+      "mean_actual": 2327.4,
+      "ratio": 1.1
+    },
+    {
+      "decile": 5,
+      "n": 226,
+      "mean_predicted": 2716.7,
+      "mean_actual": 2742.1,
+      "ratio": 1.0
+    },
+    {
+      "decile": 6,
+      "n": 226,
+      "mean_predicted": 3325.4,
+      "mean_actual": 3319.4,
+      "ratio": 1.0
+    },
+    {
+      "decile": 7,
+      "n": 226,
+      "mean_predicted": 4269.8,
+      "mean_actual": 4226.6,
+      "ratio": 1.0
+    },
+    {
+      "decile": 8,
+      "n": 226,
+      "mean_predicted": 7161.8,
+      "mean_actual": 7142.3,
+      "ratio": 1.0
+    },
+    {
+      "decile": 9,
+      "n": 226,
+      "mean_predicted": 19640.5,
+      "mean_actual": 19444.3,
+      "ratio": 1.0
+    }
+  ],
+  "sensitivity": [
+    {
+      "variant": "Reference: Gamma log-link, cluster-robust",
+      "n_train": 21996,
+      "n_test": 2260,
+      "elasticity_log_lag1": 0.5277,
+      "ci_low": 0.4628,
+      "ci_high": 0.5925,
+      "AIC": 323310.3,
+      "test_MAE": 587.4,
+      "test_RMSE": 1770.2,
+      "C1_persistence_positive": true,
+      "has_interaction": true
+    },
+    {
+      "variant": "Family: log-OLS instead of Gamma",
+      "n_train": 21996,
+      "n_test": 2260,
+      "elasticity_log_lag1": 0.5555,
+      "ci_low": 0.4983,
+      "ci_high": 0.6127,
+      "AIC": -16276.6,
+      "test_MAE": 580.8,
+      "test_RMSE": 1769.3,
+      "C1_persistence_positive": true,
+      "has_interaction": true
+    },
+    {
+      "variant": "Inference: naive (non-clustered) SEs",
+      "n_train": 21996,
+      "n_test": 2260,
+      "elasticity_log_lag1": 0.5277,
+      "ci_low": 0.5079,
+      "ci_high": 0.5474,
+      "AIC": 323310.3,
+      "test_MAE": 587.4,
+      "test_RMSE": 1770.2,
+      "C1_persistence_positive": true,
+      "has_interaction": true
+    },
+    {
+      "variant": "Drop Tier-2 flagged outliers",
+      "n_train": 21862,
+      "n_test": 2254,
+      "elasticity_log_lag1": 0.5337,
+      "ci_low": 0.4698,
+      "ci_high": 0.5977,
+      "AIC": 320797.3,
+      "test_MAE": 576.3,
+      "test_RMSE": 1700.8,
+      "C1_persistence_positive": true,
+      "has_interaction": true
+    },
+    {
+      "variant": "Host-community markets only",
+      "n_train": 14327,
+      "n_test": 544,
+      "elasticity_log_lag1": 0.7529,
+      "ci_low": 0.6885,
+      "ci_high": 0.8174,
+      "AIC": 202652.0,
+      "test_MAE": 201.3,
+      "test_RMSE": 334.2,
+      "C1_persistence_positive": true,
+      "has_interaction": true
+    },
+    {
+      "variant": "Geography: subregion instead of region",
+      "n_train": 21996,
+      "n_test": 2260,
+      "elasticity_log_lag1": 0.5218,
+      "ci_low": 0.4569,
+      "ci_high": 0.5866,
+      "AIC": 323204.4,
+      "test_MAE": 587.8,
+      "test_RMSE": 1762.1,
+      "C1_persistence_positive": true,
+      "has_interaction": true
+    },
+    {
+      "variant": "No interaction term",
+      "n_train": 21996,
+      "n_test": 2260,
+      "elasticity_log_lag1": 0.533,
+      "ci_low": 0.467,
+      "ci_high": 0.5989,
+      "AIC": 323392.7,
+      "test_MAE": 584.0,
+      "test_RMSE": 1771.2,
+      "C1_persistence_positive": true,
+      "has_interaction": false
+    },
+    {
+      "variant": "Mature series only (>=24 obs)",
+      "n_train": 21817,
+      "n_test": 2218,
+      "elasticity_log_lag1": 0.5293,
+      "ci_low": 0.4634,
+      "ci_high": 0.5953,
+      "AIC": 320558.6,
+      "test_MAE": 593.4,
+      "test_RMSE": 1786.6,
+      "C1_persistence_positive": true,
+      "has_interaction": true
+    }
+  ],
+  "prediction_intervals": {
+    "level": 0.9,
+    "empirical_coverage": 0.885,
+    "mean_interval_width_ugx": 2625.8,
+    "median_interval_width_ugx": 1399.6,
+    "mean_width_as_pct_of_price": 60.1
+  },
+  "block_bootstrap": {
+    "n_successful_resamples": 200,
+    "mean": 0.5255,
+    "se": 0.0352,
+    "ci_low": 0.4672,
+    "ci_high": 0.5916,
+    "rank_deficient_resamples": 86,
+    "seconds": 318.0
+  },
+  "metric_justification": {
+    "MAE": "headline. Linear in UGX, so it reads directly as 'typical error in shillings' for the stakeholder, and it is robust to the heavy right tail of prices.",
+    "RMSE": "reported alongside. Penalises large misses, which matter for spike warnings; the MAE/RMSE gap measures how tail-driven the error is.",
+    "MAPE": "reported because prices differ by orders of magnitude across commodities, making a scale-free measure necessary for cross-commodity comparison.",
+    "AIC_BIC_loglik": "in-sample model selection between nested specifications; not comparable to the ML models, which are not likelihood-based.",
+    "not_applicable": "F1, ROC-AUC, precision and recall require a categorical outcome. The outcome here is a continuous positive price, so these are undefined rather than merely unreported."
+  },
+  "figures": [
+    "stat_diagnostics.png",
+    "stat_prediction_intervals.png"
+  ],
+  "artefact": {
+    "path": "B40821_B38641_Stat_model.pkl",
+    "reload_verified": true,
+    "portable_across_processes": true,
+    "size_kb": 12.6
+  }
+}

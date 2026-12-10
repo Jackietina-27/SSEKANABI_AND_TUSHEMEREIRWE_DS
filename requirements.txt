@@ -1,0 +1,54 @@
+# DSC8203 Data Science Lifecycle - environment specification
+# Pinned to the versions this project was developed and verified against.
+# Install with:  pip install -r requirements.txt
+#
+# Python 3.13.7
+
+# --- core data handling ---
+pandas==3.0.2
+numpy==2.4.4
+scipy==1.18.1
+
+# --- statistical modelling (Part B: Gamma GLM, diagnostics, robust SEs) ---
+statsmodels==0.15.0
+
+# --- machine learning (Part B: Ridge, DecisionTree, RandomForest,
+#     HistGradientBoosting, feature selection, RandomizedSearchCV) ---
+scikit-learn==1.9.1
+joblib==1.6.0
+
+# --- visualisation ---
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# --- data collection ---
+requests==2.34.2
+beautifulsoup4==4.15.0
+
+# --- NLP (Part C) ---
+# nltk supplies the WordNet lemmatiser and stopword lists. If you prefer not to
+# download NLTK corpora, src/nlp.py falls back to a scikit-learn-only pipeline
+# with a documented rule-based lemmatiser - state which route you took.
+nltk==3.9.1
+
+# --- decision-support prototype (Part C, question 4) ---
+streamlit==1.67.0
+
+# --- submission artefacts (Part C, questions 6 and 7) ---
+# reportlab typesets the report PDF in Trebuchet MS 12pt at 1.5 spacing,
+# justified, with IEEE references, and src/make_pdf.py measures the page
+# count off the built document. python-pptx writes the editable deck, which
+# has to survive rehearsal because the oral mark is individual.
+reportlab==5.1.0
+python-pptx==1.0.2
+
+# pymupdf is NOT required to build anything. It was used to verify the typeset
+# PDF - page count, embedded fonts, and that no span fell back to a substitute
+# typeface. Install it only if you want to re-run that check.
+# pymupdf==2.2.0
+
+# --- optional extras (not required by the plan; add only if you use them) ---
+# wordcloud==1.9.4        # theme visualisation
+# shap==0.48.0            # explainability beyond permutation importance
+# xgboost==3.0.5          # alternative boosting ensemble
+# jupyterlab==4.4.9       # if you are not running notebooks through VS Code

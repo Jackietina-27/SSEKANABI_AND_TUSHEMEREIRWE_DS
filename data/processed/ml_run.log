@@ -1,0 +1,182 @@
+==========================================================================
+MACHINE LEARNING MODELLING - Part B questions 6-10 (Milestone 3)
+==========================================================================
+
+[1] The shared hold-out (identical to Milestone 2)
+    train :  21,996 rows  2006-03 -> 2025-10
+    test  :   2,260 rows  2025-11 -> 2026-10
+    series in train: 359  test: 305
+    series appearing ONLY in test: 0 (cold-start cases the model must handle)
+    months are disjoint: True (checked in time_split)
+
+[2] Train and evaluate four models (Part B q6a)
+    ridge                    MAE     586  RMSE   1,696  MAPE  13.89%  fit   0.36s
+    decision_tree            MAE     633  RMSE   1,784  MAPE  14.69%  fit   0.64s
+    random_forest            MAE     608  RMSE   1,766  MAPE  14.32%  fit  36.35s
+    hist_gradient_boosting   MAE     616  RMSE   1,857  MAPE  13.81%  fit   1.31s
+    best UNTUNED model: ridge
+    note: ridge leads before tuning. That is itself a
+    result - with log-lagged prices in the feature set much of the
+    signal is close to linear, so a regularised linear model is
+    hard to beat. hist_gradient_boosting is still the family taken into
+    hyperparameter search, because it has the headroom to gain
+    from tuning that ridge (one effective parameter) does not.
+
+[3] Cost, interpretability and scalability (Part B q6c)
+    ridge                    fit   0.36s  predict   7.38 ms/1k rows
+    random_forest            fit  36.35s  predict 109.27 ms/1k rows
+    hist_gradient_boosting   fit   1.31s  predict  14.52 ms/1k rows
+    decision_tree            fit   0.64s  predict   7.40 ms/1k rows
+    interpretability ranking (most to least): ridge > decision_tree >
+      random_forest > hist_gradient_boosting
+    scalability: ridge and boosting scale near-linearly in rows; the
+      forest's memory grows with trees x depth and dominates the
+      artefact size, which matters for shipping the model in an app
+
+[4] Feature selection: one filter, one embedded (Part B q6b)
+    All features (no selection)                features  None  MAE     616  (1.31s)
+    Filter: mutual information, top 20         features    20  MAE     616  (17.26s)
+    Filter: mutual information, top 40         features    40  MAE     605  (16.52s)
+    Embedded: SelectFromModel(RandomForest)    features    53  MAE     608  (17.08s)
+    best selection variant: Filter: mutual information, top 40 (MAE 605 vs 616 with all features)
+    implication: selection helps accuracy here; the operational argument for it is a smaller, faster
+    model to retrain monthly, not a better one
+
+[5] Hyperparameter optimisation (Part B q7)
+    validation design (expanding window over calendar months):
+    MonthBlockSplit: 4 folds
+      fold 1  train  3,988 [2006-03 to 2016-11]   val   991 [2016-12 to 2019-01]
+      fold 2  train  4,979 [2006-03 to 2019-01]   val 2,037 [2019-02 to 2021-04]
+      fold 3  train  7,016 [2006-03 to 2021-04]   val 6,398 [2021-05 to 2023-07]
+      fold 4  train 13,414 [2006-03 to 2023-07]   val 8,582 [2023-08 to 2025-10]
+    25 candidates x 4 folds = 100 fits in 531.4s
+    best CV MAE   : 393.8 UGX
+    worst candidate: 626.8 UGX  -> tuning gained 233.0 UGX
+    best params   :
+        model__min_samples_leaf          80
+        model__max_leaf_nodes            15
+        model__max_iter                  500
+        model__max_features              0.8
+        model__learning_rate             0.05
+        model__l2_regularization         5.0
+    bias-variance : training MAE 149.3 vs validation MAE 393.8
+                    gap = 244.5 UGX; a large
+                    positive gap would mean variance (overfitting), a
+                    small gap with both high would mean bias
+    GroupKFold cross-check (by series_id): MAE 330.6 UGX
+    -> month-block CV is the design reported, because the task is to
+       forecast forward in time; GroupKFold answers a different
+       question (generalising to unseen markets) and is reported as a
+       secondary check, not as the tuning criterion
+    tuned test MAE : 595 UGX (untuned hist_gradient_boosting 616)
+    tuned hist_gradient_boosting (595) still does not beat ridge (586);
+    ridge is carried forward as the ML representative so the comparison is not rigged in favour of the tuned family
+    ML representative: ML: ridge (untuned, best of four)  MAE 586
+
+[6] Ablation study (Part B q8)
+    without lags                   MAE     914  delta     +328  (+56.0%)
+    without calendar               MAE     586  delta       -0  (-0.1%)
+    without geography              MAE     579  delta       -7  (-1.2%)
+    without commodity_identity     MAE     589  delta       +3  (+0.5%)
+    without market_structure       MAE     586  delta       -0  (-0.0%)
+
+    drives predictions most : lags (+328 UGX MAE when removed)
+    adds least practical value: geography (-7 UGX)
+    difference from sensitivity analysis: ablation changes the MODEL'S
+    INPUTS and measures predictive performance; sensitivity analysis
+    kept the inputs and changed the ASSUMPTIONS, measuring whether the
+    conclusions survived. One is about accuracy, the other about truth.
+
+[7] Explainability (Part B q9)
+    computed in 4.0s (increase in MAE when the column is shuffled)
+      price_roll3                    2,086.1 +/-   52.2
+      price_lag1                       533.9 +/-   17.3
+      commodity_median_lag1            334.9 +/-    8.1
+      category                          98.7 +/-    2.5
+      price_lag2                        94.4 +/-    3.8
+      commodity                         77.3 +/-    4.5
+      price_lag12                       45.0 +/-    1.8
+      price_lag3                        22.1 +/-    0.8
+      latitude                          21.1 +/-    1.0
+      region                            19.2 +/-    0.9
+      price_vs_commodity_lag1            8.4 +/-    0.7
+      longitude                          6.4 +/-    0.6
+
+[8] Final comparison on identical test observations (Part B q9a)
+  model                                       MAE      RMSE   MAPE %    medAE
+  Baseline: persistence (lag 1)               633     2,043    13.81      162
+  Baseline: commodity mean                    907     2,130    21.45      394
+  Statistical: Gamma GLM (log link)           587     1,770    13.30      178
+  ML: ridge (untuned, best of four)           586     1,696    13.89      194
+
+  ML vs statistical model : +0.2% MAE
+  ML vs persistence       : +7.4% MAE
+  absolute improvement    : 1 UGX per prediction
+  as a share of a typical 2,444 UGX price: 0.1%
+  operationally meaningful? MARGINAL - a district officer
+    advising on when to sell acts on moves of several hundred shillings
+    per kilo, so an improvement must be read against that, not against
+    a percentage point of R-squared
+
+[9] Save artefacts
+  A12345_A12346_ML_model.pkl  (8 KB)
+
+[10] Recommendation (Part B q9e-f)
+    predictive_performance     ML wins: MAE 586 vs 587 UGX (+0.2%).
+    interpretability           GLM wins decisively: every coefficient is a percentage price effect with a confidence interval. The boosting model needs permutation importance and partial dependence to say anything at all.
+    uncertainty                GLM wins: it produces calibrated prediction intervals (88.5% empirical at nominal 90%) directly from the fitted distribution. The ML model would need conformal prediction bolted on.
+    operational_suitability    ML is a larger artefact and cannot extrapolate beyond the trained price range, which is a real risk during inflation. The GLM extrapolates smoothly through its log link.
+    maintainability            GLM is a handful of coefficients and refits in seconds; the ML model carries a hyperparameter search that must be rerun and revalidated.
+    stakeholder_needs          A district agricultural officer must justify advice to farmers. 'Prices in this region are typically X% higher in the lean season' is defensible in a meeting; 'the ensemble says so' is not.
+
+    RECOMMENDED: Statistical: Gamma GLM (log link)
+    The ML model's accuracy advantage is smaller than the price movements the stakeholder actually acts on, while the GLM supplies interpretable coefficients, calibrated intervals, safe extrapolation and a far cheaper maintenance path. Paying those costs for an improvement the officer cannot act on would be a poor trade.
+    saved A12345_A12346_recommended_model.pkl (13 KB)
+
+  separate-process load check: PORTABLE
+    OK sklearn.pipeline.Pipeline 586.1
+    OK stat_model.GammaGLMModel 587.4
+
+[11] Bias, drift, monitoring, ethics, retraining (Part B q9d) and
+     deployment reflection (Part B q10)
+
+  NEW DATA TO COLLECT
+    - Rainfall and temperature by market catchment (NASA POWER is open and free) - the seasonal term is currently a crude 4-level proxy for the actual agro-calendar.
+    - Fuel and transport costs, which move food prices through haulage and are a plausible common driver of the cross-market correlation the model cannot currently see.
+    - Harvest and planting calendars per commodity and region, replacing the assumed season mapping flagged [VERIFY] in clean.py.
+    - Market arrivals or traded volumes, so scarcity is observed directly rather than inferred from price alone.
+    - More host-community markets, to correct the coverage bias towards refugee settlements that dominates the present panel.
+
+  EVIDENCE MODEL IS UNTRUSTWORTHY
+    - Rolling 3-month MAE rises above the persistence baseline (633 UGX) - at that point the model is worse than quoting last month's price, and should be withdrawn, not patched.
+    - Prediction-interval coverage drifts away from the nominal 90% (currently 88.5%); under-coverage means the stated uncertainty is a fiction.
+    - Calibration by decile stops tracking the 45-degree line, especially in the top decile where the expensive commodities sit.
+    - Residuals develop a trend or a step change, which signals a regime shift such as an inflation shock or a border closure.
+
+  DRIFT MONITORING
+    - Population Stability Index and KS statistics on the top features each month; PSI above 0.2 on any top-5 feature is the alert threshold.
+    - Rolling MAE and MAPE against both the persistence baseline and the statistical model, tracked per region and per commodity so a localised failure is not hidden by a good national average.
+    - Share of predictions that fall back to the training mode because of unseen categories - a rising count means the market or commodity mix has changed.
+    - Data freshness: alert if HDX has not published a new month within 45 days.
+
+  RETRAINING TRIGGERS
+    - Rolling MAE exceeds the persistence baseline for two consecutive months.
+    - PSI above 0.2 on any top-5 feature.
+    - A new commodity, market or settlement enters the panel.
+    - Scheduled quarterly refresh regardless, because the tree ensembles cannot extrapolate beyond the price range they were trained on and nominal prices drift upward.
+    - Any retrained model is promoted only after beating the incumbent on the same held-out months (champion/challenger).
+
+  RISKS FOR STAKEHOLDERS
+    - Information asymmetry: a forecast released only to traders weakens smallholders' bargaining position. Distribution must reach farmer groups and the district office simultaneously.
+    - Coverage bias: only 43 markets are monitored and 39% of the modelled panel comes from refugee settlement markets, so the model does not describe remote rural markets and must not be presented as if it did.
+    - No extrapolation: tree ensembles predict within the observed price range, so during a rapid inflation episode the model will systematically under-predict exactly when accuracy matters most.
+    - Thin operational margin: the best model improves on 'use last month's price' by a modest amount, so decisions worth less than that margin should not be automated on its output.
+    - Point forecasts invite false precision. Publish the interval, not just the number.
+
+[12] Figures
+  saved reports/figures/ml_summary.png
+
+  results written to ml_results.json
+==========================================================================
+MILESTONE 3 COMPLETE
+==========================================================================

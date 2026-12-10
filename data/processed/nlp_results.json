@@ -1,0 +1,580 @@
+{
+  "generated_at_utc": "2026-12-10T20:39:34+00:00",
+  "random_seed": 42,
+  "relevance_audit": {
+    "documents_collected": 834,
+    "mention_uganda": 415,
+    "mention_uganda_pct": 49.8,
+    "topical_food_agriculture": 683,
+    "uganda_and_topical": 298,
+    "dropped_neither": 34,
+    "retained": 800,
+    "by_source_uganda_pct": {
+      "Europe PMC": 31.0,
+      "World Bank Documents & Reports": 94.3
+    }
+  },
+  "preprocessing": {
+    "negations_kept": [
+      "barely",
+      "cannot",
+      "hardly",
+      "neither",
+      "never",
+      "no",
+      "none",
+      "nor",
+      "not",
+      "nothing",
+      "nowhere",
+      "scarcely",
+      "without"
+    ],
+    "corpus_stopwords": [
+      "aim",
+      "aims",
+      "also",
+      "among",
+      "analysis",
+      "associated",
+      "background",
+      "based",
+      "compared",
+      "conclusion",
+      "data",
+      "findings",
+      "however",
+      "includ",
+      "include",
+      "included",
+      "includes",
+      "including",
+      "may",
+      "method",
+      "methods",
+      "objective",
+      "paper",
+      "report",
+      "research",
+      "results",
+      "significant",
+      "significantly",
+      "study",
+      "uganda",
+      "ugandan",
+      "used",
+      "using"
+    ],
+    "lemmatiser": "rule-based fallback (nltk not installed)",
+    "median_tokens_before": 237,
+    "median_tokens_after": 136,
+    "documents_retained": 797
+  },
+  "tfidf": {
+    "documents": 797,
+    "vocabulary": 4146,
+    "params": {
+      "min_df": 5,
+      "max_df": 0.5,
+      "ngram_range": "1-2",
+      "sublinear_tf": true
+    },
+    "ubiquitous_terms": [
+      {
+        "term": "food",
+        "doc_frequency": 51.8
+      },
+      {
+        "term": "africa",
+        "doc_frequency": 33.2
+      },
+      {
+        "term": "country",
+        "doc_frequency": 33.1
+      },
+      {
+        "term": "crop",
+        "doc_frequency": 31.2
+      },
+      {
+        "term": "development",
+        "doc_frequency": 31.1
+      },
+      {
+        "term": "security",
+        "doc_frequency": 30.0
+      },
+      {
+        "term": "agricultural",
+        "doc_frequency": 29.2
+      },
+      {
+        "term": "production",
+        "doc_frequency": 27.7
+      },
+      {
+        "term": "high",
+        "doc_frequency": 27.5
+      },
+      {
+        "term": "impact",
+        "doc_frequency": 26.3
+      },
+      {
+        "term": "not",
+        "doc_frequency": 26.2
+      },
+      {
+        "term": "policy",
+        "doc_frequency": 26.2
+      }
+    ]
+  },
+  "clustering": {
+    "k_selected": 8,
+    "k_table": [
+      {
+        "k": 3,
+        "inertia": 747.63,
+        "silhouette": 0.0108
+      },
+      {
+        "k": 4,
+        "inertia": 743.09,
+        "silhouette": 0.0109
+      },
+      {
+        "k": 5,
+        "inertia": 739.88,
+        "silhouette": 0.0099
+      },
+      {
+        "k": 6,
+        "inertia": 736.4,
+        "silhouette": 0.0099
+      },
+      {
+        "k": 7,
+        "inertia": 734.15,
+        "silhouette": 0.0094
+      },
+      {
+        "k": 8,
+        "inertia": 729.89,
+        "silhouette": 0.0117
+      },
+      {
+        "k": 9,
+        "inertia": 727.96,
+        "silhouette": 0.0109
+      },
+      {
+        "k": 10,
+        "inertia": 725.29,
+        "silhouette": 0.0114
+      }
+    ],
+    "theme_terms": {
+      "0": [
+        "breeding",
+        "trait",
+        "genetic",
+        "crop",
+        "variety",
+        "genomic",
+        "gene",
+        "genotype",
+        "millet",
+        "plant"
+      ],
+      "1": [
+        "growth",
+        "sector",
+        "poverty",
+        "government",
+        "economic",
+        "policy",
+        "country",
+        "development",
+        "export",
+        "public"
+      ],
+      "2": [
+        "project",
+        "management",
+        "development",
+        "rehabilitation",
+        "component",
+        "land",
+        "capacity",
+        "service",
+        "iii",
+        "road"
+      ],
+      "3": [
+        "dietary",
+        "household",
+        "diversity",
+        "dietary diversity",
+        "child",
+        "nutrition",
+        "consumption",
+        "factor",
+        "security",
+        "food security"
+      ],
+      "4": [
+        "maize",
+        "farmer",
+        "soil",
+        "smallholder",
+        "sample",
+        "flour",
+        "higher",
+        "chemical",
+        "concentration",
+        "control"
+      ],
+      "5": [
+        "cassava",
+        "disease",
+        "virus",
+        "mosaic",
+        "cassava mosaic",
+        "cbsd",
+        "brown",
+        "cassava brown",
+        "brown streak",
+        "cmd"
+      ],
+      "6": [
+        "crop",
+        "yield",
+        "climate",
+        "agricultural",
+        "price",
+        "impact",
+        "country",
+        "security",
+        "africa",
+        "food security"
+      ],
+      "7": [
+        "health",
+        "review",
+        "framework",
+        "nutrition",
+        "africa",
+        "policy",
+        "sustainable",
+        "country",
+        "challenge",
+        "african"
+      ]
+    },
+    "theme_sizes": {
+      "0": 74,
+      "1": 137,
+      "2": 77,
+      "3": 114,
+      "4": 84,
+      "5": 33,
+      "6": 124,
+      "7": 154
+    }
+  },
+  "commodity_text_features": [
+    {
+      "commodity": "Maize (white)",
+      "n_docs": 115,
+      "theme_0_share": 0.1478,
+      "theme_1_share": 0.0261,
+      "theme_2_share": 0.0087,
+      "theme_3_share": 0.0783,
+      "theme_4_share": 0.287,
+      "theme_5_share": 0.0174,
+      "theme_6_share": 0.313,
+      "theme_7_share": 0.1217,
+      "doc_coverage": 0.1443
+    },
+    {
+      "commodity": "Maize",
+      "n_docs": 115,
+      "theme_0_share": 0.1478,
+      "theme_1_share": 0.0261,
+      "theme_2_share": 0.0087,
+      "theme_3_share": 0.0783,
+      "theme_4_share": 0.287,
+      "theme_5_share": 0.0174,
+      "theme_6_share": 0.313,
+      "theme_7_share": 0.1217,
+      "doc_coverage": 0.1443
+    },
+    {
+      "commodity": "Maize flour",
+      "n_docs": 115,
+      "theme_0_share": 0.1478,
+      "theme_1_share": 0.0261,
+      "theme_2_share": 0.0087,
+      "theme_3_share": 0.0783,
+      "theme_4_share": 0.287,
+      "theme_5_share": 0.0174,
+      "theme_6_share": 0.313,
+      "theme_7_share": 0.1217,
+      "doc_coverage": 0.1443
+    },
+    {
+      "commodity": "Cassava flour",
+      "n_docs": 70,
+      "theme_0_share": 0.1429,
+      "theme_1_share": 0.0,
+      "theme_2_share": 0.0429,
+      "theme_3_share": 0.0857,
+      "theme_4_share": 0.1286,
+      "theme_5_share": 0.3571,
+      "theme_6_share": 0.1286,
+      "theme_7_share": 0.1143,
+      "doc_coverage": 0.0878
+    },
+    {
+      "commodity": "Cassava (fresh)",
+      "n_docs": 70,
+      "theme_0_share": 0.1429,
+      "theme_1_share": 0.0,
+      "theme_2_share": 0.0429,
+      "theme_3_share": 0.0857,
+      "theme_4_share": 0.1286,
+      "theme_5_share": 0.3571,
+      "theme_6_share": 0.1286,
+      "theme_7_share": 0.1143,
+      "doc_coverage": 0.0878
+    },
+    {
+      "commodity": "Millet",
+      "n_docs": 47,
+      "theme_0_share": 0.3191,
+      "theme_1_share": 0.0,
+      "theme_2_share": 0.0,
+      "theme_3_share": 0.1064,
+      "theme_4_share": 0.1702,
+      "theme_5_share": 0.0,
+      "theme_6_share": 0.2128,
+      "theme_7_share": 0.1915,
+      "doc_coverage": 0.059
+    },
+    {
+      "commodity": "Millet flour",
+      "n_docs": 47,
+      "theme_0_share": 0.3191,
+      "theme_1_share": 0.0,
+      "theme_2_share": 0.0,
+      "theme_3_share": 0.1064,
+      "theme_4_share": 0.1702,
+      "theme_5_share": 0.0,
+      "theme_6_share": 0.2128,
+      "theme_7_share": 0.1915,
+      "doc_coverage": 0.059
+    },
+    {
+      "commodity": "Sorghum",
+      "n_docs": 37,
+      "theme_0_share": 0.1892,
+      "theme_1_share": 0.0,
+      "theme_2_share": 0.0,
+      "theme_3_share": 0.0541,
+      "theme_4_share": 0.3514,
+      "theme_5_share": 0.0,
+      "theme_6_share": 0.2973,
+      "theme_7_share": 0.1081,
+      "doc_coverage": 0.0464
+    },
+    {
+      "commodity": "Rice",
+      "n_docs": 35,
+      "theme_0_share": 0.2,
+      "theme_1_share": 0.0286,
+      "theme_2_share": 0.0857,
+      "theme_3_share": 0.0286,
+      "theme_4_share": 0.0857,
+      "theme_5_share": 0.0,
+      "theme_6_share": 0.3429,
+      "theme_7_share": 0.2286,
+      "doc_coverage": 0.0439
+    },
+    {
+      "commodity": "Beans",
+      "n_docs": 35,
+      "theme_0_share": 0.2571,
+      "theme_1_share": 0.0571,
+      "theme_2_share": 0.0571,
+      "theme_3_share": 0.1143,
+      "theme_4_share": 0.2571,
+      "theme_5_share": 0.0,
+      "theme_6_share": 0.1714,
+      "theme_7_share": 0.0857,
+      "doc_coverage": 0.0439
+    },
+    {
+      "commodity": "Leafy vegetables",
+      "n_docs": 28,
+      "theme_0_share": 0.0357,
+      "theme_1_share": 0.0357,
+      "theme_2_share": 0.0,
+      "theme_3_share": 0.5357,
+      "theme_4_share": 0.1429,
+      "theme_5_share": 0.0,
+      "theme_6_share": 0.0357,
+      "theme_7_share": 0.2143,
+      "doc_coverage": 0.0351
+    },
+    {
+      "commodity": "Milk (fresh)",
+      "n_docs": 20,
+      "theme_0_share": 0.05,
+      "theme_1_share": 0.1,
+      "theme_2_share": 0.05,
+      "theme_3_share": 0.4,
+      "theme_4_share": 0.15,
+      "theme_5_share": 0.0,
+      "theme_6_share": 0.05,
+      "theme_7_share": 0.2,
+      "doc_coverage": 0.0251
+    },
+    {
+      "commodity": "Fish (dry)",
+      "n_docs": 16,
+      "theme_0_share": 0.0,
+      "theme_1_share": 0.125,
+      "theme_2_share": 0.0,
+      "theme_3_share": 0.5,
+      "theme_4_share": 0.25,
+      "theme_5_share": 0.0,
+      "theme_6_share": 0.0625,
+      "theme_7_share": 0.0625,
+      "doc_coverage": 0.0201
+    },
+    {
+      "commodity": "Plantains",
+      "n_docs": 6,
+      "theme_0_share": 0.0,
+      "theme_1_share": 0.0,
+      "theme_2_share": 0.0,
+      "theme_3_share": 0.5,
+      "theme_4_share": 0.0,
+      "theme_5_share": 0.0,
+      "theme_6_share": 0.3333,
+      "theme_7_share": 0.1667,
+      "doc_coverage": 0.0075
+    },
+    {
+      "commodity": "Salt",
+      "n_docs": 0,
+      "theme_0_share": 0.0,
+      "theme_1_share": 0.0,
+      "theme_2_share": 0.0,
+      "theme_3_share": 0.0,
+      "theme_4_share": 0.0,
+      "theme_5_share": 0.0,
+      "theme_6_share": 0.0,
+      "theme_7_share": 0.0,
+      "doc_coverage": 0.0
+    }
+  ],
+  "direct_integration": {
+    "without text features": {
+      "MAE": 616.5,
+      "RMSE": 1857.3,
+      "n_features": 23
+    },
+    "with text features": {
+      "MAE": 619.5,
+      "RMSE": 1862.2,
+      "n_features": 32
+    },
+    "text features REPLACING commodity identity": {
+      "MAE": 615.4,
+      "RMSE": 1856.3,
+      "n_features": 30
+    },
+    "delta_MAE_adding_text": 3.0,
+    "helped": false,
+    "paired_seed_study": {
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "runs": [
+        {
+          "seed": 42,
+          "without": 616.5,
+          "with": 619.5,
+          "difference": 3.0
+        },
+        {
+          "seed": 43,
+          "without": 608.3,
+          "with": 612.6,
+          "difference": 4.3
+        },
+        {
+          "seed": 44,
+          "without": 611.9,
+          "with": 600.2,
+          "difference": -11.7
+        },
+        {
+          "seed": 45,
+          "without": 608.4,
+          "with": 605.4,
+          "difference": -3.0
+        },
+        {
+          "seed": 46,
+          "without": 620.0,
+          "with": 618.4,
+          "difference": -1.6
+        },
+        {
+          "seed": 47,
+          "without": 607.1,
+          "with": 608.4,
+          "difference": 1.3
+        },
+        {
+          "seed": 48,
+          "without": 586.5,
+          "with": 595.2,
+          "difference": 8.7
+        },
+        {
+          "seed": 49,
+          "without": 599.3,
+          "with": 597.3,
+          "difference": -2.0
+        }
+      ],
+      "mean_difference_MAE": -0.1,
+      "sd_difference_MAE": 6.1,
+      "seeds_favouring_text": 4,
+      "n_seeds": 8,
+      "sign_test_p": 1.0,
+      "direction_consistent": false,
+      "within_config_spread_MAE": {
+        "without": 33.5,
+        "with": 24.3
+      }
+    },
+    "run_to_run_noise_MAE": 33.5,
+    "verdict": "No effect is demonstrated. The mean paired difference is -0.1 UGX with SD 6.1, and only 4 of 8 seeds favour the text features (sign test p = 1.0000) - the sign flips with the seed, which is what noise looks like.",
+    "gain_exceeds_noise": false
+  },
+  "figures": [
+    "nlp_themes.png"
+  ]
+}

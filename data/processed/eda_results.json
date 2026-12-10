@@ -1,0 +1,531 @@
+{
+  "generated_at_utc": "2026-12-10T20:18:34+00:00",
+  "rows": 26537,
+  "series": 360,
+  "alpha": 0.05,
+  "univariate": {
+    "n": 26537,
+    "mean": 3287.5608218713496,
+    "median": 2000.0,
+    "std": 4022.9466358131413,
+    "cv": 1.223687363911094,
+    "skew": 4.283377922347524,
+    "kurtosis_excess": 24.58102530606526,
+    "min": 100.0,
+    "max": 66608.0,
+    "q01": 431.8848,
+    "q99": 24539.799999999974,
+    "skew_log": 0.5590666674815558,
+    "kurtosis_log_excess": 0.6870876007693405,
+    "normality": {
+      "shapiro_raw_p": 8.092212472991524e-78,
+      "shapiro_log_p": 1.0880090078263111e-28,
+      "dagostino_raw_p": 0.0,
+      "dagostino_log_p": 0.0,
+      "shapiro_raw_W": 0.551459161411874,
+      "shapiro_log_W": 0.9751011439708768
+    },
+    "nonpositive_prices": 0
+  },
+  "bivariate": {
+    "region_table": {
+      "Central": {
+        "count": 3193,
+        "median": 0.9553333333,
+        "mean": 1.0470282938,
+        "std": 0.5188506679
+      },
+      "Eastern": {
+        "count": 4203,
+        "median": 0.9375,
+        "mean": 0.9729725606,
+        "std": 0.3304595318
+      },
+      "Northern": {
+        "count": 12010,
+        "median": 1.0,
+        "mean": 1.0378934391,
+        "std": 0.3772121895
+      },
+      "Western": {
+        "count": 7131,
+        "median": 1.05895,
+        "mean": 1.1084164482,
+        "std": 0.3716050775
+      }
+    },
+    "season_table": {
+      "first_rains": {
+        "count": 6609,
+        "median": 1.0,
+        "mean": 1.051477776,
+        "std": 0.4059250739
+      },
+      "dry_mid": {
+        "count": 4440,
+        "median": 1.033803788,
+        "mean": 1.0796068445,
+        "std": 0.3880514343
+      },
+      "second_rains": {
+        "count": 9061,
+        "median": 1.0,
+        "mean": 1.0501561414,
+        "std": 0.3848278553
+      },
+      "dry_main": {
+        "count": 6427,
+        "median": 0.984,
+        "mean": 1.0181495412,
+        "std": 0.3851328766
+      }
+    },
+    "settlement_table": {
+      "False": {
+        "count": 16682,
+        "median": 0.9833333333,
+        "mean": 1.035478005,
+        "std": 0.4073419251
+      },
+      "True": {
+        "count": 9855,
+        "median": 1.0444563471,
+        "mean": 1.0682840011,
+        "std": 0.3615253874
+      }
+    },
+    "correlations": {
+      "latitude": {
+        "pearson": 0.0400605753785065,
+        "spearman": 0.05906368019885342
+      },
+      "longitude": {
+        "pearson": -0.1280436619596123,
+        "spearman": -0.10354706453411722
+      },
+      "t": {
+        "pearson": 0.2323090851144627,
+        "spearman": 0.3107169377842528
+      },
+      "month": {
+        "pearson": 0.000797107824308052,
+        "spearman": 0.007521018717949253
+      }
+    }
+  },
+  "multivariate": {
+    "region_season_median": {
+      "Central": {
+        "first_rains": 1.0,
+        "dry_mid": 0.96,
+        "second_rains": 0.9375,
+        "dry_main": 0.9354166667
+      },
+      "Eastern": {
+        "first_rains": 0.95166875,
+        "dry_mid": 0.941435491,
+        "second_rains": 0.9333333333,
+        "dry_main": 0.9333333333
+      },
+      "Northern": {
+        "first_rains": 1.0,
+        "dry_mid": 1.0416846713,
+        "second_rains": 1.0,
+        "dry_main": 0.9792521356
+      },
+      "Western": {
+        "first_rains": 1.0526315789,
+        "dry_mid": 1.0666666667,
+        "second_rains": 1.0679329902,
+        "dry_main": 1.0296875
+      }
+    },
+    "seasonal_range_by_region": {
+      "Central": 0.06458333333333333,
+      "Eastern": 0.018335416666666715,
+      "Northern": 0.062432535679075585,
+      "Western": 0.03824549016139356
+    },
+    "range_of_ranges": 0.04624791666666661
+  },
+  "h1": {
+    "hypothesis": "H1: relative price does not differ across regions",
+    "levene": {
+      "W": 255.94956993533017,
+      "p": 9.328113209804475e-164
+    },
+    "normality_p": {
+      "Central": 0.5193659744825861,
+      "Eastern": 2.2190931848259333e-30,
+      "Northern": 2.046894886315179e-111,
+      "Western": 1.5254539241275913e-40
+    },
+    "anova": {
+      "F": 148.1964651782253,
+      "p": 3.032782143361815e-95
+    },
+    "welch": {
+      "F": 152.90700890240208,
+      "df1": 3,
+      "df2": 9367.380491170292,
+      "p": 9.450383740998516e-97
+    },
+    "kruskal": {
+      "H": 437.43723747552207,
+      "p": 1.7182967261386135e-94
+    },
+    "eta_squared": 0.01647995263832818,
+    "series_level": {
+      "n_series": 360,
+      "anova_p": 0.022898271864915404,
+      "kruskal_p": 0.004420415845664888
+    },
+    "decision": "REJECT H0"
+  },
+  "h2": {
+    "hypothesis": "H2: season has no effect on relative price",
+    "levene": {
+      "W": 2.4920248093382593,
+      "p": 0.058200086570895766
+    },
+    "anova": {
+      "F": 26.215564664699738,
+      "p": 6.337497401731243e-17
+    },
+    "kruskal": {
+      "H": 87.12733885125631,
+      "p": 9.066872925513298e-19
+    },
+    "eta_squared": 0.0029553486448416137,
+    "series_level": {
+      "anova_p": 0.0038951684063491514,
+      "kruskal_p": 0.0019075567188481825,
+      "caveat": "averaging over months removes the seasonal signal"
+    },
+    "friedman": {
+      "n_blocks": 356,
+      "chi2": 147.82002249718775,
+      "p": 7.780462215878306e-32
+    },
+    "decision": "REJECT H0"
+  },
+  "h3": {
+    "hypothesis": "H3: retail and wholesale have the same central tendency",
+    "testable": true,
+    "commodities": [
+      "Beans",
+      "Cassava flour",
+      "Maize",
+      "Plantains"
+    ],
+    "wholesale_share_pct": 5.475374006104684,
+    "n_pairs": 860,
+    "difference_normality_p": 1.1113168272499825e-51,
+    "difference_skew": 1.2114419629530602,
+    "ttest_levels": {
+      "t": 23.26778379212459,
+      "p": 2.9959838432686094e-93
+    },
+    "ttest_log_ratio": {
+      "t": 28.24248742178001,
+      "p": 1.2155621244497302e-124
+    },
+    "wilcoxon": {
+      "W": 25342.5,
+      "p": 8.889476035287677e-104
+    },
+    "median_markup_pct": 19.05851015315079,
+    "per_commodity": {
+      "Beans": {
+        "n_pairs": 286,
+        "t_p": 5.348935555100198e-52,
+        "wilcoxon_p": 8.324892893264484e-42,
+        "median_markup_pct": 21.296893542986805
+      },
+      "Cassava flour": {
+        "n_pairs": 207,
+        "t_p": 8.903075817050585e-13,
+        "wilcoxon_p": 5.574277925763349e-16,
+        "median_markup_pct": 19.999999999999993
+      },
+      "Maize": {
+        "n_pairs": 172,
+        "t_p": 5.2878832642839586e-23,
+        "wilcoxon_p": 2.584601538713905e-21,
+        "median_markup_pct": 17.294418678060758
+      },
+      "Plantains": {
+        "n_pairs": 195,
+        "t_p": 3.0018208077049925e-33,
+        "wilcoxon_p": 9.330872279882668e-32,
+        "median_markup_pct": 16.07148596959274
+      }
+    },
+    "decision": "REJECT H0"
+  },
+  "parametric_nonparametric_disagreement": {
+    "n_scanned": 5407,
+    "n_disagreements": 345,
+    "tier_counts": {
+      "1": [
+        27,
+        0
+      ],
+      "2": [
+        5380,
+        345
+      ]
+    },
+    "tier1_unanimous": true,
+    "cases": [
+      {
+        "comparison": "Plantains: Lira vs Owino (price levels)",
+        "tier": 2,
+        "scale": "levels",
+        "n_a": 168,
+        "n_b": 222,
+        "mean_a": 1048.1497619047618,
+        "mean_b": 1117.2706306306306,
+        "median_a": 1000.0,
+        "median_b": 800.125,
+        "skew_a": 0.9526080231637686,
+        "skew_b": 2.2653943405839234,
+        "sd_ratio": 0.2259133947239028,
+        "welch_t_p": 0.3112476203074758,
+        "mannwhitney_p": 9.385477228614927e-08,
+        "parametric_says": "fail to reject H0",
+        "nonparametric_says": "REJECT H0",
+        "direction": "rank test rejects, t-test does not"
+      },
+      {
+        "comparison": "Millet: Fort Portal vs Mukono (price levels)",
+        "tier": 2,
+        "scale": "levels",
+        "n_a": 44,
+        "n_b": 37,
+        "mean_a": 3456.090909090909,
+        "mean_b": 3644.0,
+        "median_a": 3000.0,
+        "median_b": 3700.0,
+        "skew_a": 1.4344443001992115,
+        "skew_b": 0.3611677915517587,
+        "sd_ratio": 3.0592559380337714,
+        "welch_t_p": 0.18238218374143236,
+        "mannwhitney_p": 5.1246232754540424e-05,
+        "parametric_says": "fail to reject H0",
+        "nonparametric_says": "REJECT H0",
+        "direction": "rank test rejects, t-test does not"
+      },
+      {
+        "comparison": "Millet: Fort Portal vs Wakiso (price levels)",
+        "tier": 2,
+        "scale": "levels",
+        "n_a": 44,
+        "n_b": 37,
+        "mean_a": 3456.090909090909,
+        "mean_b": 3690.027027027027,
+        "median_a": 3000.0,
+        "median_b": 3700.0,
+        "skew_a": 1.4344443001992115,
+        "skew_b": -0.7080116244466309,
+        "sd_ratio": 2.7473980835326577,
+        "welch_t_p": 0.10259263225196849,
+        "mannwhitney_p": 4.4751549198862256e-05,
+        "parametric_says": "fail to reject H0",
+        "nonparametric_says": "REJECT H0",
+        "direction": "rank test rejects, t-test does not"
+      },
+      {
+        "comparison": "Cassava (fresh): Lobule (refugee settlement) vs Palorinya (refugee settlement) (price levels)",
+        "tier": 2,
+        "scale": "levels",
+        "n_a": 64,
+        "n_b": 68,
+        "mean_a": 712.5484375,
+        "mean_b": 597.8441176470589,
+        "median_a": 646.0,
+        "median_b": 555.0,
+        "skew_a": 4.909597319925323,
+        "skew_b": 3.25153951346505,
+        "sd_ratio": 1.2434768903213886,
+        "welch_t_p": 0.07034766036143082,
+        "mannwhitney_p": 0.00036639800342564593,
+        "parametric_says": "fail to reject H0",
+        "nonparametric_says": "REJECT H0",
+        "direction": "rank test rejects, t-test does not"
+      },
+      {
+        "comparison": "Oil (vegetable): Jinja vs Tororo (price levels)",
+        "tier": 2,
+        "scale": "levels",
+        "n_a": 50,
+        "n_b": 44,
+        "mean_a": 8045.06,
+        "mean_b": 8253.318181818182,
+        "median_a": 7500.0,
+        "median_b": 8000.0,
+        "skew_a": 1.1671232484580167,
+        "skew_b": 1.4138176432068865,
+        "sd_ratio": 1.2070582062397612,
+        "welch_t_p": 0.2982749798640489,
+        "mannwhitney_p": 0.0019316676346611355,
+        "parametric_says": "fail to reject H0",
+        "nonparametric_says": "REJECT H0",
+        "direction": "rank test rejects, t-test does not"
+      },
+      {
+        "comparison": "Leafy vegetables: Bidibidi (refugee settlement) vs Palorinya (refugee settlement) (price levels)",
+        "tier": 2,
+        "scale": "levels",
+        "n_a": 68,
+        "n_b": 67,
+        "mean_a": 2472.6911764705883,
+        "mean_b": 2451.134328358209,
+        "median_a": 2799.5,
+        "median_b": 2000.0,
+        "skew_a": -0.6390305019584687,
+        "skew_b": 6.998800146747309,
+        "sd_ratio": 0.28798398473897024,
+        "welch_t_p": 0.956038826858643,
+        "mannwhitney_p": 0.006658409442526855,
+        "parametric_says": "fail to reject H0",
+        "nonparametric_says": "REJECT H0",
+        "direction": "rank test rejects, t-test does not"
+      },
+      {
+        "comparison": "Sorghum: Kapchorwa vs Lobule (refugee settlement) (price levels)",
+        "tier": 2,
+        "scale": "levels",
+        "n_a": 127,
+        "n_b": 71,
+        "mean_a": 1730.4973228346457,
+        "mean_b": 1800.0704225352113,
+        "median_a": 1320.0,
+        "median_b": 1733.0,
+        "skew_a": 0.7561115663833113,
+        "skew_b": 1.0075552741334717,
+        "sd_ratio": 1.7973225162929654,
+        "welch_t_p": 0.42746848585999103,
+        "mannwhitney_p": 0.003443445400846471,
+        "parametric_says": "fail to reject H0",
+        "nonparametric_says": "REJECT H0",
+        "direction": "rank test rejects, t-test does not"
+      },
+      {
+        "comparison": "Cassava (fresh): Palorinya (refugee settlement) vs Rwamwanja (refugee settlement) (price levels)",
+        "tier": 2,
+        "scale": "levels",
+        "n_a": 68,
+        "n_b": 66,
+        "mean_a": 597.8441176470589,
+        "mean_b": 661.1939393939394,
+        "median_a": 555.0,
+        "median_b": 668.5,
+        "skew_a": 3.25153951346505,
+        "skew_b": 0.03919785364607086,
+        "sd_ratio": 1.7648515110043002,
+        "welch_t_p": 0.1582257968253075,
+        "mannwhitney_p": 0.0017940756039105659,
+        "parametric_says": "fail to reject H0",
+        "nonparametric_says": "REJECT H0",
+        "direction": "rank test rejects, t-test does not"
+      },
+      {
+        "comparison": "Cassava (fresh): Bidibidi (refugee settlement) vs Palorinya (refugee settlement) (price levels)",
+        "tier": 2,
+        "scale": "levels",
+        "n_a": 68,
+        "n_b": 68,
+        "mean_a": 664.3191176470588,
+        "mean_b": 597.8441176470589,
+        "median_a": 631.5,
+        "median_b": 555.0,
+        "skew_a": 1.0837880786419116,
+        "skew_b": 3.25153951346505,
+        "sd_ratio": 0.5905058778855666,
+        "welch_t_p": 0.14144760079303514,
+        "mannwhitney_p": 0.0018446949539920963,
+        "parametric_says": "fail to reject H0",
+        "nonparametric_says": "REJECT H0",
+        "direction": "rank test rejects, t-test does not"
+      },
+      {
+        "comparison": "Beans: Imvepi (refugee settlement) vs Kotido (price levels)",
+        "tier": 2,
+        "scale": "levels",
+        "n_a": 71,
+        "n_b": 84,
+        "mean_a": 3620.405352112676,
+        "mean_b": 3449.7040476190477,
+        "median_a": 3935.0,
+        "median_b": 3500.0,
+        "skew_a": -0.8997612741467286,
+        "skew_b": 0.5535037672063838,
+        "sd_ratio": 1.9342612406707977,
+        "welch_t_p": 0.18585269345353847,
+        "mannwhitney_p": 0.0026804551414916725,
+        "parametric_says": "fail to reject H0",
+        "nonparametric_says": "REJECT H0",
+        "direction": "rank test rejects, t-test does not"
+      }
+    ],
+    "lead_case": {
+      "comparison": "Plantains: Lira vs Owino (price levels)",
+      "tier": 2,
+      "scale": "levels",
+      "n_a": 168,
+      "n_b": 222,
+      "mean_a": 1048.1497619047618,
+      "mean_b": 1117.2706306306306,
+      "median_a": 1000.0,
+      "median_b": 800.125,
+      "skew_a": 0.9526080231637686,
+      "skew_b": 2.2653943405839234,
+      "sd_ratio": 0.2259133947239028,
+      "welch_t_p": 0.3112476203074758,
+      "mannwhitney_p": 9.385477228614927e-08,
+      "parametric_says": "fail to reject H0",
+      "nonparametric_says": "REJECT H0",
+      "direction": "rank test rejects, t-test does not"
+    },
+    "argument": "In 'Plantains: Lira vs Owino (price levels)' the Welch t-test gives p = 0.3112 while the Mann-Whitney U gives p = 9.385e-08, so the two families fall on opposite sides of alpha = 0.05. The reason is visible in the descriptives: the two groups are skewed 0.95 and 2.27, one is 4.4 times as spread out as the other, and - decisively - the two MEANS are 1,048 and 1,117 while the two MEDIANS are 1,000 and 800. The means are close together and the medians are far apart, so the two tests are answering different questions about the same data. A t-test compares MEANS, which a long right tail drags upward, and divides by a standard error estimated from a variance that the same tail inflates - both effects push it towards 'no difference'. A Mann-Whitney U asks how often a value drawn from one group exceeds one drawn from the other, which the tail barely moves. Here the non-parametric test is the one to trust, but NOT because its assumptions are clean - they are not. Both tests assume independent observations, and these are monthly readings from two market series, which this module has already shown to be serially correlated; both p-values are therefore anti-conservative and neither should be read as an exact error rate. The rank test is preferred for two narrower reasons. First, the assumption that fails for it (independence) fails equally for the t-test, whereas the assumption that fails for the t-test alone (normality, at skew 2.27) is the one driving the disagreement. Second, 'is the price usually higher here?' - the question a district officer actually asks - is a question about the typical price, which is what a rank test estimates, not about the mean of a tail-dominated distribution. A third caveat applies to both: the two series need not cover the same months, and prices trend upward over the panel, so part of any gap between two markets is era rather than place. That is precisely why the formal answer comes from Part B's model, which holds commodity, season and time constant, rather than from a two-sample test. Either way the correct response is not to pick the p-value that suits the story but to report both, state which assumption failed, and let the effect size carry the conclusion - which is exactly why Part B models price with a Gamma GLM on a log link rather than testing means on a raw scale. One caveat on the scan itself: 5,407 comparisons were run to find this case, so the 345 disagreements are an illustration of WHEN the two families part company, not 345 separate findings about Ugandan markets. At alpha = 0.05 and that many tests, individual rejections would not survive a multiplicity correction. The demonstration is valid because it is about the mechanism - skew plus unequal spread at moderate n - which is visible in the descriptives above and does not depend on the p-value surviving correction."
+  },
+  "stakeholder_insights": [
+    {
+      "headline": "Maize swings about 15% between seasons - roughly 109 UGX per unit.",
+      "evidence": "Median Maize price peaks in first rains and bottoms in dry main. The seasonal effect is statistically significant (Friedman p <0.0001 across 356 series) though it explains only 0.3% of total variation.",
+      "so_what": "Storage advice has a measurable payoff, but only for farmers who can hold stock for the two to three months between those seasons without losses. Promote storage where the swing exceeds the cost of storing."
+    },
+    {
+      "headline": "Western region sits about 13% above Eastern on the same commodities.",
+      "evidence": "Comparing each price with its own commodity's national median removes the commodity mix. The regional difference survives both tests (Kruskal-Wallis p <0.0001; p 0.0044 on 360 independent series means) with eta-squared 0.016.",
+      "so_what": "A farmer selling into a Eastern-region market receives less for the same crop because of where they are, not because of how they bargain. Aggregation and transport, not price information, are the lever here."
+    },
+    {
+      "headline": "Refugee settlement markets move 1.5 times as sharply month-to-month as host-community markets (7.8% vs 5.1% median absolute change).",
+      "evidence": "37% of the cleaned panel comes from settlement markets, so the headline accuracy of any forecast is partly a settlement figure.",
+      "so_what": "Advice given to settlement-adjacent farmers needs a wider margin of error than the same advice in a host community. Do not quote one accuracy number for both."
+    },
+    {
+      "headline": "The typical month-on-month price change is only 5.7%, so last month's price is already a strong forecast.",
+      "evidence": "Median absolute month-on-month change across all 360 series. Price persistence is the single strongest signal in the data.",
+      "so_what": "Any model the district office adopts must be judged against 'quote last month's price', not against zero. If it cannot beat that rule by more than the cost of running it, the rule is the better policy."
+    },
+    {
+      "headline": "Prices are strongly right-skewed (skewness 4.3), so averages overstate what a typical farmer sees.",
+      "evidence": "Mean 3,288 UGX against median 2,000 UGX; the 99th percentile is 12.3 times the median. Normality is rejected on both raw and log scales.",
+      "so_what": "Report medians and percentage changes in bulletins to farmers. A mean price quoted to a farmer growing a cheap staple is a number they will never be offered."
+    }
+  ],
+  "decisions_for_part_b": [
+    "Price is right-skewed, strictly positive, and heteroscedastic, so Part B uses a Gamma GLM with a log link rather than OLS.",
+    "Region and season both matter and their patterns are not parallel (range of seasonal ranges 0.046), which is the descriptive case for the region x season interaction.",
+    "Observations within a series are dependent, so every Part B standard error is cluster-robust by series and cross-validation blocks by calendar month.",
+    "H3 is reported as scope-limited: wholesale is only 5.5% of rows across 4 commodities."
+  ],
+  "figures": [
+    "eda_univariate.png",
+    "eda_bivariate.png",
+    "eda_multivariate.png"
+  ]
+}

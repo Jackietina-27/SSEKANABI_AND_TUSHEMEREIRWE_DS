@@ -1,0 +1,20 @@
+==========================================================================
+SHARED HOLD-OUT EVALUATION - Part B question 9b
+==========================================================================
+
+  canonical sample : 24,256 rows
+  training         : 21,996 rows (2006-03 to 2025-10)
+  hold-out         : 2,260 rows (2025-11 to 2026-10)
+  every model below is scored on these exact 2,260 rows
+  VERIFIED: identical row index across all 5 models
+
+  model                                             MAE      RMSE   MAPE %    medAE  vs base
+  Baseline: persistence (last month's price)        633     2,043    13.81      162     0.0%
+  Baseline: commodity mean                          907     2,130    21.45      394   -43.3%
+  Statistical: Gamma GLM (log link)                 587     1,770    13.30      178     7.2%
+  Machine learning: best model                      586     1,696    13.89      194     7.4%
+  RECOMMENDED model                                 587     1,770    13.30      178     7.2%
+
+  saved final_comparison.csv
+  saved reports/final_comparison.md  (paste-ready for the report)
+==========================================================================

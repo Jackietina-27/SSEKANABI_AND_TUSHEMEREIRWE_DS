@@ -1,0 +1,255 @@
+==========================================================================
+MILESTONE 1, QUESTION 4 - EDA AND PRELIMINARY HYPOTHESIS TESTING
+==========================================================================
+
+  26,537 rows x 27 columns, 360 series, 2006-01 to 2026-10
+
+[1] Univariate exploration
+    price (UGX): n 26,537  mean 3,288  median 2,000  sd 4,023
+    range 100 to 66,608  (1st pct 432, 99th pct 24,540)
+    skewness 4.28, excess kurtosis 24.58  -> strongly right-skewed and heavy-tailed
+    after log: skewness 0.56, excess kurtosis 0.69
+    Shapiro-Wilk (n=5,000 sample): raw W 0.551 p <0.0001; log W 0.975 p <0.0001
+    D'Agostino K2 on all rows : raw p <0.0001; log p <0.0001
+    both reject normality even after logging. At n = 26,537 a normality test
+    rejects on trivial departures, so the W statistic and the Q-Q plot carry
+    the argument: W rises from 0.551 to 0.975, i.e. the log scale is
+    much closer to normal without being normal. That is why Part B uses a
+    Gamma GLM with a log link rather than OLS on log price - it needs the
+    mean-variance relationship, not normality.
+    non-positive prices: 0 (a Gamma GLM requires strictly positive outcomes)
+
+[2] Bivariate exploration (unit-free log relative price)
+
+    relative price by region (1.00 = that commodity's national median)
+      Central         3,193 rows   median 0.955   mean 1.047
+      Eastern         4,203 rows   median 0.938   mean 0.973
+      Northern       12,010 rows   median 1.000   mean 1.038
+      Western         7,131 rows   median 1.059   mean 1.108
+
+    relative price by season (1.00 = that commodity's national median)
+      first_rains     6,609 rows   median 1.000   mean 1.051
+      dry_mid         4,440 rows   median 1.034   mean 1.080
+      second_rains    9,061 rows   median 1.000   mean 1.050
+      dry_main        6,427 rows   median 0.984   mean 1.018
+
+    relative price by market type
+      host community       16,682 rows   median 0.983   CV 0.393
+      refugee settlement    9,855 rows   median 1.044   CV 0.338
+
+    correlation with price      Pearson   Spearman    gap
+      latitude                   0.040      0.059   0.019
+      longitude                 -0.128     -0.104   0.024
+      t                          0.232      0.311   0.078
+      month                      0.001      0.008   0.007
+    the Pearson-Spearman gaps show the relationships are monotone but not
+    linear, which is an argument for rank-based tests and for a link function.
+
+[3] Multivariate exploration: does the season effect depend on region?
+
+    median relative price, region x season
+                   first_rains       dry_mid  second_rains      dry_main
+      Central            1.000         0.960         0.938         0.935
+      Eastern            0.952         0.941         0.933         0.933
+      Northern           1.000         1.042         1.000         0.979
+      Western            1.053         1.067         1.068         1.030
+
+    within-region seasonal range: Central 0.065, Eastern 0.018, Northern 0.062, Western 0.038
+    those ranges themselves differ by 0.046, i.e. the seasonal swing is
+    not the same size in every region. That is the descriptive motivation
+    for the region x season interaction tested formally in Part B.
+
+[4] H1  regional differences
+    H0: relative price has the same central tendency in all four regions
+    H1: at least one region differs
+    assumption: equal variances  Levene W 255.95  p <0.0001  -> VIOLATED
+    assumption: normality within group  p = Central 0.5194, Eastern <0.0001, Northern <0.0001, Western <0.0001
+    one-way ANOVA (classic) F    148.20  p <0.0001    REJECT H0
+    Welch ANOVA           F    152.91  p <0.0001    REJECT H0
+    Kruskal-Wallis        H    437.44  p <0.0001    REJECT H0
+    effect size eta^2 = 0.0165  -> region explains 1.6% of the variation in relative price
+    on 360 series means instead of 26,537 rows: ANOVA p 0.0229, Kruskal p 0.0044
+
+[5] H2  seasonal differences
+    H0: relative price has the same central tendency in all four seasons
+    H1: at least one season differs
+    assumption: equal variances  Levene W 2.49  p 0.0582  -> satisfied
+    one-way ANOVA   F    26.22  p <0.0001    REJECT H0
+    Kruskal-Wallis  H    87.13  p <0.0001    REJECT H0
+    effect size eta^2 = 0.0030 -> season explains 0.3% of relative-price variation
+    on series means: ANOVA p 0.0039, Kruskal p 0.0019
+    NOTE: averaging a series over months deliberately AVERAGES AWAY the
+    seasonal signal, so the series-level test is the wrong aggregation for
+    H2 and is reported only to show that it was considered. The within-
+    series test below is the right one.
+    Friedman test (each of 356 series as its own block): chi2 147.82  p <0.0001  REJECT H0
+
+[6] H3  retail versus wholesale
+    H0: within a commodity, retail and wholesale prices have the same
+        central tendency.  H1: they differ.
+    testable on 4 commodities only: Beans, Cassava flour, Maize, Plantains
+    wholesale is 5.5% of rows, so this is NOT a general finding about Ugandan markets
+    860 matched market x commodity x month pairs where both price types were observed
+    assumption: differences normal  D'Agostino p <0.0001  -> VIOLATED  (skew 1.21)
+    paired t-test on levels   t    23.27  p <0.0001    REJECT H0
+    paired t-test on log ratio t   28.24  p <0.0001    REJECT H0
+    Wilcoxon signed-rank      W    25342  p <0.0001    REJECT H0
+    median retail markup over wholesale: +19.1%  (mean difference +251 UGX)
+      Beans             286 pairs   t p <0.0001   Wilcoxon p <0.0001   markup  +21.3%
+      Cassava flour     207 pairs   t p <0.0001   Wilcoxon p <0.0001   markup  +20.0%
+      Maize             172 pairs   t p <0.0001   Wilcoxon p <0.0001   markup  +17.3%
+      Plantains         195 pairs   t p <0.0001   Wilcoxon p <0.0001   markup  +16.1%
+
+[7] Parametric versus non-parametric disagreement (Part A q4c)
+    scanning two-group comparisons for cases where a Welch t-test
+    and a Mann-Whitney U disagree at alpha = 0.05
+    tier 1 (whole-region / whole-season, n in the thousands): 27 comparisons
+    tier 2 (market pairs within a commodity, n >= 15 each): 5380 comparisons
+
+    5,407 comparisons scanned, 345 disagreements found
+      tier 1: 0 of 27 disagree (0.0%)
+      tier 2: 345 of 5,380 disagree (6.4%)
+      -> tier 1's unanimity is the point: at n in the thousands the
+         two families always agree, so the choice of test is immaterial
+         there and the effect size is what deserves the discussion.
+
+      Plantains: Lira vs Owino (price levels)
+        n 168 vs 222   means 1,048.1 vs 1,117.3   medians 1,000.0 vs 800.1
+        skew 0.95 / 2.27   sd ratio 0.23
+        Welch t-test  p 0.3112     fail to reject H0
+        Mann-Whitney  p <0.0001    REJECT H0
+
+      Millet: Fort Portal vs Mukono (price levels)
+        n 44 vs 37   means 3,456.1 vs 3,644.0   medians 3,000.0 vs 3,700.0
+        skew 1.43 / 0.36   sd ratio 3.06
+        Welch t-test  p 0.1824     fail to reject H0
+        Mann-Whitney  p <0.0001    REJECT H0
+
+      Millet: Fort Portal vs Wakiso (price levels)
+        n 44 vs 37   means 3,456.1 vs 3,690.0   medians 3,000.0 vs 3,700.0
+        skew 1.43 / -0.71   sd ratio 2.75
+        Welch t-test  p 0.1026     fail to reject H0
+        Mann-Whitney  p <0.0001    REJECT H0
+
+      Cassava (fresh): Lobule (refugee settlement) vs Palorinya (refugee settlement) (price levels)
+        n 64 vs 68   means 712.5 vs 597.8   medians 646.0 vs 555.0
+        skew 4.91 / 3.25   sd ratio 1.24
+        Welch t-test  p 0.0703     fail to reject H0
+        Mann-Whitney  p 0.0004     REJECT H0
+
+      Oil (vegetable): Jinja vs Tororo (price levels)
+        n 50 vs 44   means 8,045.1 vs 8,253.3   medians 7,500.0 vs 8,000.0
+        skew 1.17 / 1.41   sd ratio 1.21
+        Welch t-test  p 0.2983     fail to reject H0
+        Mann-Whitney  p 0.0019     REJECT H0
+
+    ARGUMENT (which to trust and why):
+      In 'Plantains: Lira vs Owino (price levels)' the Welch t-test gives p =
+      0.3112 while the Mann-Whitney U gives p = 9.385e-08, so the two families
+      fall on opposite sides of alpha = 0.05. The reason is visible in the
+      descriptives: the two groups are skewed 0.95 and 2.27, one is 4.4 times
+      as spread out as the other, and - decisively - the two MEANS are 1,048
+      and 1,117 while the two MEDIANS are 1,000 and 800. The means are close
+      together and the medians are far apart, so the two tests are answering
+      different questions about the same data. A t-test compares MEANS, which
+      a long right tail drags upward, and divides by a standard error
+      estimated from a variance that the same tail inflates - both effects
+      push it towards 'no difference'. A Mann-Whitney U asks how often a value
+      drawn from one group exceeds one drawn from the other, which the tail
+      barely moves. Here the non-parametric test is the one to trust, but NOT
+      because its assumptions are clean - they are not. Both tests assume
+      independent observations, and these are monthly readings from two market
+      series, which this module has already shown to be serially correlated;
+      both p-values are therefore anti-conservative and neither should be read
+      as an exact error rate. The rank test is preferred for two narrower
+      reasons. First, the assumption that fails for it (independence) fails
+      equally for the t-test, whereas the assumption that fails for the t-test
+      alone (normality, at skew 2.27) is the one driving the disagreement.
+      Second, 'is the price usually higher here?' - the question a district
+      officer actually asks - is a question about the typical price, which is
+      what a rank test estimates, not about the mean of a tail-dominated
+      distribution. A third caveat applies to both: the two series need not
+      cover the same months, and prices trend upward over the panel, so part
+      of any gap between two markets is era rather than place. That is
+      precisely why the formal answer comes from Part B's model, which holds
+      commodity, season and time constant, rather than from a two-sample test.
+      Either way the correct response is not to pick the p-value that suits
+      the story but to report both, state which assumption failed, and let the
+      effect size carry the conclusion - which is exactly why Part B models
+      price with a Gamma GLM on a log link rather than testing means on a raw
+      scale. One caveat on the scan itself: 5,407 comparisons were run to find
+      this case, so the 345 disagreements are an illustration of WHEN the two
+      families part company, not 345 separate findings about Ugandan markets.
+      At alpha = 0.05 and that many tests, individual rejections would not
+      survive a multiplicity correction. The demonstration is valid because it
+      is about the mechanism - skew plus unequal spread at moderate n - which
+      is visible in the descriptives above and does not depend on the p-value
+      surviving correction.
+
+[8] Five insights for the District Agricultural Officer (Part A q4d)
+
+    1. Maize swings about 15% between seasons - roughly 109 UGX per unit.
+       Evidence: Median Maize price peaks in first rains and bottoms in dry
+       main. The seasonal effect is statistically significant (Friedman p
+       <0.0001 across 356 series) though it explains only 0.3% of total
+       variation.
+       Action: Storage advice has a measurable payoff, but only for farmers
+       who can hold stock for the two to three months between those seasons
+       without losses. Promote storage where the swing exceeds the cost of
+       storing.
+
+    2. Western region sits about 13% above Eastern on the same commodities.
+       Evidence: Comparing each price with its own commodity's national
+       median removes the commodity mix. The regional difference survives
+       both tests (Kruskal-Wallis p <0.0001; p 0.0044 on 360 independent
+       series means) with eta-squared 0.016.
+       Action: A farmer near a Eastern-region market is losing real margin to
+       location, not to price-setting. Aggregation and transport, not price
+       information, are the lever here.
+
+    3. Refugee settlement markets move 1.5 times as sharply month-to-month as host-community markets (7.8% vs 5.1% median absolute change).
+       Evidence: 37% of the cleaned panel comes from settlement markets, so
+       the headline accuracy of any forecast is partly a settlement figure.
+       Action: Advice given to settlement-adjacent farmers needs a wider
+       margin of error than the same advice in a host community. Do not quote
+       one accuracy number for both.
+
+    4. The typical month-on-month price change is only 5.7%, so last month's price is already a strong forecast.
+       Evidence: Median absolute month-on-month change across all 360 series.
+       Price persistence is the single strongest signal in the data.
+       Action: Any model the district office adopts must be judged against
+       'quote last month's price', not against zero. If it cannot beat that
+       rule by more than the cost of running it, the rule is the better
+       policy.
+
+    5. Prices are strongly right-skewed (skewness 4.3), so averages overstate what a typical farmer sees.
+       Evidence: Mean 3,288 UGX against median 2,000 UGX; the 99th percentile
+       is 12.3 times the median. Normality is rejected on both raw and log
+       scales.
+       Action: Report medians and percentage changes in bulletins to farmers.
+       A mean price quoted to a farmer growing a cheap staple is a number
+       they will never be offered.
+
+    (Sixth, scope-limited: retail runs +19% above wholesale on the 4 commodities where both are recorded, Wilcoxon p <0.0001. Reported separately because wholesale is only 5.5% of the panel.)
+
+[9] Figures
+    saved reports/figures/eda_univariate.png
+    saved reports/figures/eda_bivariate.png
+    saved reports/figures/eda_multivariate.png
+
+[10] Decisions carried into Part B
+    - Price is right-skewed, strictly positive, and heteroscedastic, so
+    Part B uses a Gamma GLM with a log link rather than OLS.
+    - Region and season both matter and their patterns are not parallel
+    (range of seasonal ranges 0.046), which is the descriptive case for
+    the region x season interaction.
+    - Observations within a series are dependent, so every Part B standard
+    error is cluster-robust by series and cross-validation blocks by
+    calendar month.
+    - H3 is reported as scope-limited: wholesale is only 5.5% of rows
+    across 4 commodities.
+
+  saved eda_results.json
+==========================================================================
+MILESTONE 1 QUESTION 4 COMPLETE
+==========================================================================

@@ -1,0 +1,6 @@
+model,MAE,RMSE,MAPE_pct,median_AE,vs_best_baseline_pct
+Baseline: persistence (last month's price),632.7,2043.0,13.81,162.0,0.0
+Baseline: commodity mean,906.9,2130.4,21.45,393.9,-43.3
+Statistical: Gamma GLM (log link),587.4,1770.2,13.3,177.8,7.2
+Machine learning: best model,586.1,1695.7,13.89,193.9,7.4
+RECOMMENDED model,587.4,1770.2,13.3,177.8,7.2
